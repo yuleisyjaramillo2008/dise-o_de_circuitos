@@ -696,7 +696,7 @@ En este circuito, al activar únicamente la entrada `I2 = 1` (tercera línea), l
 Para ampliar un codificador (por ejemplo, unir **dos codificadores de prioridad 8:3** como el **74LS148** para formar un **Codificador 16:4**), se conecta la salida de habilitación (`EO`) del chip de mayor prioridad hacia la entrada de habilitación (`EI`) del chip de menor prioridad. De esta forma, si se activa cualquier entrada en el bloque superior (`I8`–`I15`), este bloquea automáticamente al bloque inferior (`I0`–`I7`) y activa el cuarto bit de salida (`Y3 = 1`).
 
 <div align="center">
-  <img src="../Imagenes/Expansion_Codificador_16a4.png" alt="Expansión de dos Codificadores 8:3 a 16:4" width="550">
+  <img src="../Imagenes/Expansion_Codificador_16a4.jpg" alt="Expansión de dos Codificadores 8:3 a 16:4" width="550">
   <p><em>Figura 15: Expansión en cascada de dos Codificadores de prioridad 8:3 para formar un Codificador 16:4.</em></p>
 </div>
 
