@@ -944,5 +944,128 @@ Y<sub>0</sub> = I<sub>1</sub> + I<sub>3</sub> + I<sub>5</sub> + I<sub>7</sub></c
 
 ---
 
+## 🔢 Display de siete segmentos y decodificador BCD
 
+<div align="center">
+  <img src="../Imagenes/Display7seg_real.jpg" alt="Display de siete segmentos real" width="400">
+  <p><em>Figura 17: Display de siete segmentos real.</em></p>
+</div>
+
+Un display de siete segmentos muestra un dígito encendiendo algunos de sus siete LED. Un decodificador BCD a siete segmentos recibe un número de 4 bits y entrega el patrón de segmentos que hay que encender para dibujar ese dígito.
+
+### Los segmentos
+
+Se nombran de la **a** a la **g**: a (arriba), b (arriba derecha), c (abajo derecha), d (abajo), e (abajo izquierda), f (arriba izquierda) y g (en medio). Muchos displays traen un octavo LED, el punto decimal (dp).
+
+<div align="center">
+  <img src="../Imagenes/Display7seg_segmentos.png" alt="Segmentos a a g de un display" width="350">
+  <p><em>Figura 18: Segmentos del display. Ejemplo: el dígito 5 enciende a, c, d, f y g.</em></p>
+</div>
+
+### Cátodo común y ánodo común
+
+| Tipo | Terminal común | El segmento enciende con | Decodificador |
+| :--- | :--- | :---: | :--- |
+| Cátodo común | A tierra (GND) | `1` | 74LS48 |
+| Ánodo común | A +5 V | `0` | 74LS47 |
+
+<div align="center">
+  <img src="../Imagenes/Display7seg_catodo_anodo.png" alt="Conexión interna de un display de cátodo común y de ánodo común" width="550">
+  <p><em>Figura 19: Conexión interna de un display de cátodo común y de ánodo común.</em></p>
+</div>
+
+En un circuito real cada segmento lleva una resistencia en serie, de unos 220 a 330 Ω, para no quemar el LED.
+
+### Código BCD
+
+BCD significa decimal codificado en binario: cada dígito del 0 al 9 se escribe con 4 bits (`D C B A`, donde `D` es el más significativo). Los códigos `1010` a `1111` no son dígitos BCD y no deberían aparecer.
+
+### Tabla de verdad (cátodo común, `1` = segmento encendido)
+
+| Dígito | D C B A | a | b | c | d | e | f | g |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 0 0 0 0 | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 1 | 0 0 0 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 2 | 0 0 1 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 3 | 0 0 1 1 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 4 | 0 1 0 0 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 5 | 0 1 0 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 6 | 0 1 1 0 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| 7 | 0 1 1 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 8 | 1 0 0 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 9 | 1 0 0 1 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
+| — | 1 0 1 0 a 1 1 1 1 | X | X | X | X | X | X | X |
+
+La `X` significa "no importa": esas combinaciones no existen en BCD. En esta tabla el 6 lleva el segmento a y el 9 lleva el d ("con cola"), que es como los dibuja el 74LS47. Para ánodo común se invierten todos los bits de la tabla.
+
+### Ecuaciones de cada segmento
+
+Usando las `X` para agrupar más y simplificando con mapas de Karnaugh se obtiene:
+
+| Segmento | Ecuación mínima |
+| :---: | :--- |
+| a | `a = D + B + C·A + C'·A'` |
+| b | `b = C' + B'·A' + B·A` |
+| c | `c = C + B' + A` |
+| d | `d = D + C'·A' + C'·B + B·A' + C·B'·A` |
+| e | `e = A'·(C' + B)` |
+| f | `f = D + C·B' + C·A' + B'·A'` |
+| g | `g = D + C·B' + C'·B + B·A'` |
+
+### Ejemplo: Karnaugh del segmento a
+
+El segmento a vale `0` solo en los dígitos 1 y 4; en los demás vale `1`.
+
+| D C \ B A | 00 | 01 | 11 | 10 |
+| :---: | :---: | :---: | :---: | :---: |
+| **00** | 1 | 0 | 1 | 1 |
+| **01** | 0 | 1 | 1 | 1 |
+| **11** | X | X | X | X |
+| **10** | 1 | 1 | X | X |
+
+Se forman cuatro grupos: las filas `11` y `10` completas dan **D**; las columnas `11` y `10` completas dan **B**; los códigos 5, 7, 13 y 15 dan **C·A**; y los códigos 0, 2, 8 y 10 (el mapa se "enrolla") dan **C'·A'**. Resultado: `a = D + B + C·A + C'·A'`.
+
+<div align="center">
+  <img src="../Imagenes/Display7seg_Karnaugh_a.jpg" alt="Mapa de Karnaugh del segmento a hecho a mano" width="450">
+  <p><em>Figura 20: Mapa de Karnaugh del segmento a, con sus grupos.</em></p>
+</div>
+
+### Integrados de la familia 74LS
+
+| Integrado | Display que maneja | Salidas |
+| :--- | :--- | :--- |
+| 74LS47 | Ánodo común | Activas en bajo (`0` enciende) |
+| 74LS48 | Cátodo común | Activas en alto (`1` enciende) |
+
+Además de las 4 entradas BCD, traen tres pines de control:
+
+- **LT (prueba de lámpara):** con `0` se encienden todos los segmentos (se ve un 8).
+- **BI (apagado):** con `0` se apagan todos los segmentos.
+- **RBI (supresión de ceros):** con `0` apaga el display cuando el dígito es 0.
+
+Para que funcione normal, conecta los tres a `+5 V`. Con las combinaciones `1010` a `1111` el integrado dibuja figuras raras, no dígitos. Confirma los pines en la hoja de datos.
+
+<div align="center">
+  <img src="../Imagenes/Display7seg_74LS47_circuito.png" alt="Circuito con 74LS47 y display de ánodo común" width="650">
+  <p><em>Figura 21: Display de ánodo común controlado por un 74LS47 con cuatro interruptores BCD.</em></p>
+</div>
+
+### Ejercicio resuelto
+
+**Enunciado:** un display de ánodo común, controlado por un 74LS47, recibe el código BCD `0101`. ¿Qué dígito muestra y qué valor tiene cada salida?
+
+**Solución:** `0101` es el dígito 5, que enciende a, c, d, f y g. Como el 74LS47 es de salidas activas en bajo, los segmentos que se encienden valen `0`:
+
+| a | b | c | d | e | f | g |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+
+### Resultado obtenido en el simulador
+
+| Entrada BCD | Dígito esperado | Dígito observado |
+| :---: | :---: | :---: |
+| `0000` | 0 | _(completa)_ |
+| `0101` | 5 | _(completa)_ |
+| `1001` | 9 | _(completa)_ |
+| `1010` | sin dígito | _(describe la figura)_ |
 
