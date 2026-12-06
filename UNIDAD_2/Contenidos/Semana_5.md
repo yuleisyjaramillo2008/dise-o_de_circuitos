@@ -925,7 +925,7 @@ Se puede imaginar como un **libro de respuestas**:
 Si en cada página se escribe lo que dice la tabla de verdad, el MUX responde igual que la función. La tabla queda "grabada" en los cables de datos, conectados a `+5 V` (un 1) o a tierra (un 0).
 
 <div align="center">
-  <img src="../Imagenes/Funciones_MUX_idea.png" alt="Una tabla de verdad grabada en las entradas de un multiplexor" width="600">
+  <img src="../Imagenes/Funciones_MUX_idea.jpeg" alt="Una tabla de verdad grabada en las entradas de un multiplexor" width="600">
   <p><em>Figura 1: La tabla de verdad se traspasa a las entradas de datos del MUX.</em></p>
 </div>
 
