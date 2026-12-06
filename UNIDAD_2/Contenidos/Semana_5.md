@@ -526,6 +526,168 @@ En este circuito, al ingresar el código binario `10` (`A1 = 1, A0 = 0`), única
 
 ---
 
+### 🧰 Decodificador + OR = cualquier función
+
+Cada salida de un decodificador es un minitérmino, y toda función lógica es una suma (OR) de minitérminos. Entonces, para construir una función basta **unir con una OR las salidas de las filas donde la función vale 1**.
+
+**Ejemplo: cerradura con código.** Una puerta debe abrirse (`F = 1`) solo si el código de 3 bits `A B C` es el 2, el 3 o el 5.
+
+| Código | A B C | F |
+| :---: | :---: | :---: |
+| 0 | 0 0 0 | 0 |
+| 1 | 0 0 1 | 0 |
+| 2 | 0 1 0 | **1** |
+| 3 | 0 1 1 | **1** |
+| 4 | 1 0 0 | 0 |
+| 5 | 1 0 1 | **1** |
+| 6 | 1 1 0 | 0 |
+| 7 | 1 1 1 | 0 |
+
+Con un decodificador 3:8 de salidas activas en alto: `F = Y2 + Y3 + Y5` (una OR de 3 entradas).
+
+Con el 74LS138, cuyas salidas son activas en bajo, se usa una NAND de 3 entradas: `F = NAND(Y2', Y3', Y5')`. Funciona por De Morgan: la NAND de señales negadas equivale a la OR de las señales directas.
+
+| Código | Salida que vale 0 | Entradas de la NAND (`Y2'`, `Y3'`, `Y5'`) | F |
+| :---: | :---: | :---: | :---: |
+| 3 | `Y3'` | 1, 0, 1 | 1 |
+| 5 | `Y5'` | 1, 1, 0 | 1 |
+| 6 | `Y6'` (no está conectada) | 1, 1, 1 | 0 |
+
+**Recursos usados:** 1 decodificador 74LS138 y 1 NAND de 3 entradas (74LS10).
+
+---
+
+### 🔧 El integrado 74LS138 en detalle
+
+Es un decodificador 3:8. Sus pines se nombran distinto que en estos apuntes:
+
+| Pin del integrado | Equivale en estos apuntes | Función |
+| :---: | :---: | :--- |
+| `A` | `A0` | Bit menos significativo del código |
+| `B` | `A1` | Bit intermedio |
+| `C` | `A2` | Bit más significativo |
+| `G1` | — | Habilitación **activa en alto** |
+| `G2A'`, `G2B'` | — | Habilitaciones **activas en bajo** |
+| `Y0'` a `Y7'` | `Y0` a `Y7` | Salidas **activas en bajo** |
+
+El apóstrofo (`Y5'`) indica que la salida es activa en bajo: la elegida vale `0` y las demás valen `1`.
+
+<div align="center">
+  <img src="../Imagenes/Decodificador_74LS138_pines.png" alt="Símbolo del 74LS138 con sus entradas, habilitaciones y salidas" width="450">
+  <p><em>Figura: Símbolo del 74LS138 con las entradas A, B y C, las habilitaciones G1, G2A' y G2B', y las ocho salidas.</em></p>
+</div>
+
+**Ejemplo.** Con `C B A = 101` (el 5), el chip activa solo `Y5'`:
+
+| Y0' | Y1' | Y2' | Y3' | Y4' | Y5' | Y6' | Y7' |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | 1 | 1 | 1 | 1 | **0** | 1 | 1 |
+
+**Las habilitaciones** funcionan como un interruptor general. El chip decodifica solo si `G1 = 1`, `G2A' = 0` y `G2B' = 0` a la vez:
+
+| G1 | G2A' | G2B' | Estado | Salidas |
+| :---: | :---: | :---: | :--- | :--- |
+| 1 | 0 | 0 | Habilitado | Decodifica: una sola vale 0 |
+| 0 | X | X | Deshabilitado | Todas valen 1 |
+| X | 1 | X | Deshabilitado | Todas valen 1 |
+| X | X | 1 | Deshabilitado | Todas valen 1 |
+
+**Para que decodifique siempre:** `G1` a `+5 V`, y `G2A'` y `G2B'` a tierra.
+
+> ⚠️ **Cuidado con las entradas al aire.** En la familia TTL una entrada sin conectar se lee como `1`. Si `G2A'` queda al aire, el chip queda deshabilitado, todas las salidas valen `1` y parece que "no funciona".
+
+---
+
+### 🔀 El decodificador también es un DEMUX
+
+Un decodificador con entrada de habilitación hace el mismo trabajo que un DEMUX: **el dato entra por la habilitación y la selección entra por las entradas de código.**
+
+Ejemplo con un decodificador 2:4 y el código `A1 A0 = 01`:
+
+| E (hace de dato D) | Y0 | Y1 | Y2 | Y3 |
+| :---: | :---: | :---: | :---: | :---: |
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | **1** | 0 | 0 |
+
+Es la misma tabla de un DEMUX 1:4 con `S1 S0 = 01`. Solo `Y1` copia el dato; las demás quedan fijas en `0`.
+
+**En el 74LS138** (DEMUX 1:8):
+
+- El dato `D` entra por una habilitación y `S2 S1 S0` entran por `C B A`.
+- Con `D` en `G1` (y `G2A'` y `G2B'` a tierra), la salida elegida **sale invertida**: vale `0` cuando `D = 1`.
+- Con `D` en `G2A'` (y `G1` a `+5 V`, `G2B'` a tierra), la salida elegida **copia al dato sin invertirlo**.
+
+| Dato en `G1` | Estado del chip | Salida elegida | Las demás |
+| :---: | :--- | :---: | :---: |
+| 1 | Habilitado | 0 | 1 |
+| 0 | Deshabilitado | 1 | 1 |
+
+**Montaje con LED.** Cada LED va con el ánodo a `+5 V` a través de una resistencia de 330 Ω y el cátodo a una salida. Como las salidas son activas en bajo, **el LED enciende cuando la salida vale 0**. Si en `G1` entra una señal lenta (por ejemplo, 1 Hz del Arduino), solo el LED de la salida elegida parpadea; los demás permanecen apagados porque sus salidas siempre valen `1`.
+
+<div align="center">
+  <img src="../Imagenes/Decodificador_74LS138_DEMUX_LED.png" alt="74LS138 usado como DEMUX con un LED en la salida elegida" width="600">
+  <p><em>Figura: El 74LS138 como DEMUX. El dato entra por G1 y el LED de la salida elegida parpadea.</em></p>
+</div>
+
+---
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIO RESUELTO ⚡</h3>
+  <sub>Decodificador 74LS138 como Demultiplexor (DEMUX 1:8)</sub>
+</div>
+
+<br>
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Enunciado:</strong><br>
+  En una cabina de control de audio se dispone de <strong>8 líneas de monitoreo</strong> (<code>Y<sub>0</sub>'</code> a <code>Y<sub>7</sub>'</code>), cada una conectada al cátodo de un LED indicador cuyo ánodo va a <code>+5 V</code> mediante una resistencia de <code>330 Ω</code>. Para verificar continuidad sin encender todas las líneas a la vez, se envía un pulso de prueba (<code>D</code>) hacia un único canal seleccionado mediante 3 interruptores (<code>S<sub>2</sub> S<sub>1</sub> S<sub>0</sub></code>) usando un <strong>74LS138</strong>. <strong>Determine las conexiones de los pines de selección, habilitación y entrada de datos del 74LS138, y obtenga la tabla de estados de las salidas y de los LED cuando se selecciona el canal <code>S<sub>2</sub> S<sub>1</sub> S<sub>0</sub> = 011</code> para <code>D = 1</code> y <code>D = 0</code>, tanto conectando el dato en <code>G1</code> como conectándolo en <code>G2A'</code>.</strong>
+</div>
+
+<div align="center">
+
+| Señal del sistema | Pin del `74LS138` (Caso 1: dato en `G1`) | Pin del `74LS138` (Caso 2: dato en `G2A'`) |
+| :--- | :---: | :---: |
+| Selector `S2` (MSB) | `C` | `C` |
+| Selector `S1` | `B` | `B` |
+| Selector `S0` (LSB) | `A` | `A` |
+| Entrada de datos `D` | `G1` | `G2A'` |
+| Habilitación fija 1 | `G2A' = GND` (`0`) | `G1 = +5 V` (`1`) |
+| Habilitación fija 2 | `G2B' = GND` (`0`) | `G2B' = GND` (`0`) |
+
+</div>
+
+<br>
+
+**Caso 1: Dato `D` conectado en `G1` (`G2A' = 0`, `G2B' = 0`, `C B A = 011`)**
+
+<div align="center">
+
+| `C B A` | `D` (`G1`) | `Y0'` | `Y1'` | `Y2'` | `Y3'` | `Y4'` | `Y5'` | `Y6'` | `Y7'` | LED 3 (`Y3'`) | Demás LED |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `011` | `1` | `1` | `1` | `1` | **`0`** | `1` | `1` | `1` | `1` | **Encendido** | Apagados |
+| `011` | `0` | `1` | `1` | `1` | **`1`** | `1` | `1` | `1` | `1` | **Apagado** | Apagados |
+
+</div>
+
+<br>
+
+**Caso 2: Dato `D` conectado en `G2A'` (`G1 = 1`, `G2B' = 0`, `C B A = 011`)**
+
+<div align="center">
+
+| `C B A` | `D` (`G2A'`) | `Y0'` | `Y1'` | `Y2'` | `Y3'` | `Y4'` | `Y5'` | `Y6'` | `Y7'` | LED 3 (`Y3'`) | Demás LED |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `011` | `0` | `1` | `1` | `1` | **`0`** | `1` | `1` | `1` | `1` | **Encendido** | Apagados |
+| `011` | `1` | `1` | `1` | `1` | **`1`** | `1` | `1` | `1` | `1` | **Apagado** | Apagados |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Respuesta:</strong> Con <code>S<sub>2</sub>S<sub>1</sub>S<sub>0</sub> = 011</code> en <code>C B A</code>, el canal seleccionado es <strong><code>Y<sub>3</sub>'</code></strong> (LED 3) y las salidas <code>Y<sub>0</sub>', Y<sub>1</sub>', Y<sub>2</sub>', Y<sub>4</sub>', Y<sub>5</sub>', Y<sub>6</sub>', Y<sub>7</sub>'</code> permanecen en <code>1</code> (LED apagados):<br>
+  • <strong>Dato en <code>G1</code> (<code>G2A' = G2B' = 0</code>):</strong> con <code>D = 1</code>, <code>Y<sub>3</sub>' = 0</code> (LED 3 encendido); con <code>D = 0</code>, <code>Y<sub>3</sub>' = 1</code> (LED 3 apagado).<br>
+  • <strong>Dato en <code>G2A'</code> (<code>G1 = 1, G2B' = 0</code>):</strong> con <code>D = 0</code>, <code>Y<sub>3</sub>' = 0</code> (LED 3 encendido); con <code>D = 1</code>, <code>Y<sub>3</sub>' = 1</code> (LED 3 apagado).
+</div>
+
 ### Expansión
 Para formar un decodificador más grande se conectan varios decodificadores pequeños usando sus pines de habilitación (**Enable**). Por ejemplo, un **Decodificador 3:8** se arma con **dos decodificadores 2:4** que comparten `A1` y `A0`, mientras el bit más significativo (`A2`) habilita el primer bloque cuando vale `0` (salidas `Y0`–`Y3`) y el segundo bloque cuando vale `1` (salidas `Y4`–`Y7`).
 
