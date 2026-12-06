@@ -864,6 +864,65 @@ En este circuito, al activar únicamente la entrada `I2 = 1` (tercera línea), l
 
 ---
 
+---
+
+### 👑 Codificador con prioridad
+
+Un codificador simple tiene un problema: si se pulsan **dos teclas a la vez**, entrega un código sin sentido. La solución es la **prioridad**: gana siempre la entrada de número mayor.
+
+**Codificador con prioridad 4:2**, con una salida extra `V` (válido) que indica si hay alguna entrada activa:
+
+| D3 | D2 | D1 | D0 | A1 | A0 | V |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 1 | X | 0 | 1 | 1 |
+| 0 | 1 | X | X | 1 | 0 | 1 |
+| 1 | X | X | X | 1 | 1 | 1 |
+
+<div align="center">
+<pre><code>A<sub>1</sub> = D<sub>3</sub> + D<sub>2</sub>
+A<sub>0</sub> = D<sub>3</sub> + D<sub>2</sub>' · D<sub>1</sub>
+V = D<sub>3</sub> + D<sub>2</sub> + D<sub>1</sub> + D<sub>0</sub></code></pre>
+</div>
+
+**Ejemplo:** con `D3 D2 D1 D0 = 0011` hay dos entradas activas y gana `D1`, así que `A1 A0 = 01` y `V = 1`.
+
+La salida `V` es necesaria porque con `D0` activa o con **ninguna** entrada activa el código es el mismo (`00`); solo `V` las distingue.
+
+---
+
+### 🔢 El integrado 74LS148
+
+Es un codificador de prioridad 8:3. Todas sus señales son **activas en bajo**:
+
+| Pin | Función |
+| :---: | :--- |
+| `I0'` a `I7'` | Entradas: la tecla pulsada pone su entrada en `0` |
+| `EI'` | Habilitación de entrada (debe estar en `0` para que funcione) |
+| `A2'`, `A1'`, `A0'` | Salidas del número, **invertidas** |
+| `GS'` | Vale `0` cuando hay al menos una tecla pulsada |
+| `EO'` | Habilitación de salida, para conectar varios 74LS148 en cascada |
+
+<div align="center">
+  <img src="../Imagenes/Codificador_74LS148_pines.png" alt="Símbolo del 74LS148 con sus entradas y salidas" width="450">
+  <p><em>Figura: Símbolo del 74LS148 con las ocho entradas, las tres salidas del número y GS'.</em></p>
+</div>
+
+Como las salidas están invertidas, el número sale en complemento: la tecla 5 (`101`) produce `A2' A1' A0' = 010`.
+
+| Teclas pulsadas | Entrada que gana | Número | Salida `A2' A1' A0'` | `GS'` |
+| :--- | :---: | :---: | :---: | :---: |
+| Ninguna | — | — | 1 1 1 | 1 |
+| Solo la 0 | `I0` | 000 | 1 1 1 | 0 |
+| La 2 y la 5 | `I5` | 101 | 0 1 0 | 0 |
+| Solo la 7 | `I7` | 111 | 0 0 0 | 0 |
+| La 1, la 3 y la 4 | `I4` | 100 | 0 1 1 | 0 |
+
+Con ninguna tecla y con solo la tecla 0 la salida es la misma (`111`). Lo que las distingue es `GS'`: vale `1` si no hay tecla y `0` si hay alguna.
+
+---
+
 ### Expansión
 Para ampliar un codificador (por ejemplo, unir **dos codificadores de prioridad 8:3** como el **74LS148** para formar un **Codificador 16:4**), se conecta la salida de habilitación (`EO`) del chip de mayor prioridad hacia la entrada de habilitación (`EI`) del chip de menor prioridad. De esta forma, si se activa cualquier entrada en el bloque superior (`I8`–`I15`), este bloquea automáticamente al bloque inferior (`I0`–`I7`) y activa el cuarto bit de salida (`Y3 = 1`).
 
