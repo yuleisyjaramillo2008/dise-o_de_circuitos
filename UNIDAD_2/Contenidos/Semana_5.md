@@ -853,7 +853,7 @@ El segmento a vale `0` solo en los dígitos 1 y 4; en los demás vale `1`.
 Se forman cuatro grupos: las filas `11` y `10` completas dan **D**; las columnas `11` y `10` completas dan **B**; los códigos 5, 7, 13 y 15 dan **C·A**; y los códigos 0, 2, 8 y 10 (el mapa se "enrolla") dan **C'·A'**. Resultado: `a = D + B + C·A + C'·A'`.
 
 <div align="center">
-  <img src="../Imagenes/Display7seg_Karnaugh_a.jpg" alt="Mapa de Karnaugh del segmento a hecho a mano" width="450">
+  <img src="../Imagenes/Display7seg_Karnaugh_a.png" alt="Mapa de Karnaugh del segmento a hecho a mano" width="450">
   <p><em>Figura 20: Mapa de Karnaugh del segmento a, con sus grupos.</em></p>
 </div>
 
@@ -873,7 +873,7 @@ Además de las 4 entradas BCD, traen tres pines de control:
 Para que funcione normal, conecta los tres a `+5 V`. Con las combinaciones `1010` a `1111` el integrado dibuja figuras raras, no dígitos. Confirma los pines en la hoja de datos.
 
 <div align="center">
-  <img src="../Imagenes/Display7seg_74LS47_circuito.png" alt="Circuito con 74LS47 y display de ánodo común" width="650">
+  <img src="../Imagenes/Display7seg_74LS47_circuito.jpg" alt="Circuito con 74LS47 y display de ánodo común" width="650">
   <p><em>Figura 21: Display de ánodo común controlado por un 74LS47 con cuatro interruptores BCD.</em></p>
 </div>
 
