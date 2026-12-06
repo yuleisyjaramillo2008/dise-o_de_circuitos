@@ -797,7 +797,7 @@ Se nombran de la **a** a la **g**: a (arriba), b (arriba derecha), c (abajo dere
 | Ánodo común | A +5 V | `0` | 74LS47 |
 
 <div align="center">
-  <img src="../Imagenes/Display7seg_catodo_anodo.png" alt="Conexión interna de un display de cátodo común y de ánodo común" width="550">
+  <img src="../Imagenes/Display7seg_catodo_anodo.jpg" alt="Conexión interna de un display de cátodo común y de ánodo común" width="550">
   <p><em>Figura 19: Conexión interna de un display de cátodo común y de ánodo común.</em></p>
 </div>
 
@@ -853,7 +853,7 @@ El segmento a vale `0` solo en los dígitos 1 y 4; en los demás vale `1`.
 Se forman cuatro grupos: las filas `11` y `10` completas dan **D**; las columnas `11` y `10` completas dan **B**; los códigos 5, 7, 13 y 15 dan **C·A**; y los códigos 0, 2, 8 y 10 (el mapa se "enrolla") dan **C'·A'**. Resultado: `a = D + B + C·A + C'·A'`.
 
 <div align="center">
-  <img src="../Imagenes/Display7seg_Karnaugh_a.png" alt="Mapa de Karnaugh del segmento a hecho a mano" width="450">
+  <img src="../Imagenes/Display7seg_Karnaugh_a.jpeg" alt="Mapa de Karnaugh del segmento a hecho a mano" width="450">
   <p><em>Figura 20: Mapa de Karnaugh del segmento a, con sus grupos.</em></p>
 </div>
 
