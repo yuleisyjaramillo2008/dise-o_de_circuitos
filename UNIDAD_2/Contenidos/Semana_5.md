@@ -896,3 +896,240 @@ Para que funcione normal, conecta los tres a `+5 V`. Con las combinaciones `1010
 | `1001` | 9 | _(completa)_ |
 | `1010` | sin dígito | _(describe la figura)_ |
 
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
+---
+
+---
+
+# 🧠 Funciones con MUX
+
+El multiplexor sirve para elegir entre señales, pero también para **construir cualquier función lógica sin simplificar nada**: en vez de armar compuertas, se conectan cables.
+
+---
+
+## 🎯 Qué es implementar una función con un MUX
+
+Para armar una función con compuertas hay que hacer la tabla de verdad, simplificarla y cablear ANDs, ORs y NOTs. Con un MUX el camino es más corto.
+
+Se puede imaginar como un **libro de respuestas**:
+
+- Las **líneas de selección** son el número de página que se abre.
+- Las **entradas de datos** son lo que está escrito en cada página.
+- La **salida** es la respuesta que se lee.
+
+Si en cada página se escribe lo que dice la tabla de verdad, el MUX responde igual que la función. La tabla queda "grabada" en los cables de datos, conectados a `+5 V` (un 1) o a tierra (un 0).
+
+<div align="center">
+  <img src="../Imagenes/Funciones_MUX_idea.png" alt="Una tabla de verdad grabada en las entradas de un multiplexor" width="600">
+  <p><em>Figura 1: La tabla de verdad se traspasa a las entradas de datos del MUX.</em></p>
+</div>
+
+> 💡 **Idea clave:** las variables eligen la fila y las entradas de datos guardan la respuesta de esa fila.
+
+### Por qué funciona
+
+La ecuación de un MUX 4:1 es:
+
+<div align="center">
+<pre><code>Y = S<sub>1</sub>'·S<sub>0</sub>'·I<sub>0</sub> + S<sub>1</sub>'·S<sub>0</sub>·I<sub>1</sub> + S<sub>1</sub>·S<sub>0</sub>'·I<sub>2</sub> + S<sub>1</sub>·S<sub>0</sub>·I<sub>3</sub></code></pre>
+</div>
+
+Cada término es un minitérmino de las selecciones multiplicado por una entrada. Si una entrada vale `1`, su minitérmino **entra** en la función; si vale `0`, **no entra**. Elegir qué minitérminos entran es justamente definir una función.
+
+---
+
+## 🛠️ Método 1: todas las variables en las selecciones
+
+Se usa un MUX con tantas líneas de selección como variables tenga la función.
+
+**Pasos**
+
+1. Escribir la tabla de verdad.
+2. Conectar cada variable a una selección (la más significativa a la selección más alta).
+3. La fila *k* de la tabla corresponde a la entrada `Ik`.
+4. En cada entrada poner el valor de `F` de su fila: `+5 V` si vale 1, tierra si vale 0.
+
+### 📝 Ejercicio resuelto: el ventilador del invernadero
+
+**Enunciado.** Un invernadero tiene tres sensores:
+
+- `A = 1`: temperatura alta.
+- `B = 1`: humedad alta.
+- `C = 1`: puerta abierta.
+
+El ventilador `F` debe encenderse cuando:
+
+1. El ambiente es normal (ni temperatura ni humedad altas), con la puerta abierta o cerrada.
+2. Solo la temperatura está alta y la puerta está cerrada.
+3. Se dan las tres condiciones a la vez.
+
+En cualquier otro caso queda apagado. Implementarlo con un MUX 8:1.
+
+**Paso 1: tabla de verdad**
+
+| Fila | A | B | C | Situación | F |
+| :---: | :---: | :---: | :---: | :--- | :---: |
+| 0 | 0 | 0 | 0 | Ambiente normal, puerta cerrada | **1** |
+| 1 | 0 | 0 | 1 | Ambiente normal, puerta abierta | **1** |
+| 2 | 0 | 1 | 0 | Solo humedad alta | 0 |
+| 3 | 0 | 1 | 1 | Humedad alta, puerta abierta | 0 |
+| 4 | 1 | 0 | 0 | Solo temperatura alta, puerta cerrada | **1** |
+| 5 | 1 | 0 | 1 | Temperatura alta, puerta abierta | 0 |
+| 6 | 1 | 1 | 0 | Temperatura y humedad altas | 0 |
+| 7 | 1 | 1 | 1 | Las tres condiciones | **1** |
+
+La función es `F(A,B,C) = Σm(0, 1, 4, 7)`.
+
+**Paso 2: conexiones**
+
+`A` va a `S2`, `B` a `S1` y `C` a `S0`. Cada entrada toma el valor de `F` de su fila:
+
+| Entrada | I0 | I1 | I2 | I3 | I4 | I5 | I6 | I7 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Conexión | `+5 V` | `+5 V` | GND | GND | `+5 V` | GND | GND | `+5 V` |
+
+**Paso 3: comprobación**
+
+| A B C | Selecciones S2 S1 S0 | Entrada elegida | Valor | F en la tabla | ¿Coincide? |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 0 1 | 001 | `I1` | 1 | 1 | ✅ |
+| 0 1 1 | 011 | `I3` | 0 | 0 | ✅ |
+| 1 0 0 | 100 | `I4` | 1 | 1 | ✅ |
+| 1 0 1 | 101 | `I5` | 0 | 0 | ✅ |
+| 1 1 1 | 111 | `I7` | 1 | 1 | ✅ |
+
+<div align="center">
+  <img src="../Imagenes/Ejercicio_Invernadero_MUX8a1.png" alt="Circuito del ventilador del invernadero con un MUX 8:1" width="600">
+  <p><em>Figura 2: Ventilador del invernadero con un MUX 8:1. A, B y C en las selecciones y los datos fijos a 5 V o tierra.</em></p>
+</div>
+
+**Recursos usados:** 1 MUX 8:1 (74LS151), sin compuertas extra.
+
+---
+
+## 🔁 Método 2: una variable viaja por los datos
+
+El Método 1 tiene un costo: cada variable nueva **duplica** el tamaño del MUX. En el Método 2 la última variable no va a las selecciones, sino que **entra por los datos**, y se usa un MUX más chico.
+
+**Pasos**
+
+1. Elegir qué variable viaja por los datos (`X`). Las demás van a las selecciones.
+2. Agrupar las filas en parejas que comparten las variables de selección y solo difieren en `X`.
+3. En cada pareja mirar el par `(F con X=0, F con X=1)` y decidir la entrada:
+
+| Par `(X=0, X=1)` | Qué hace `F` | Entrada del MUX |
+| :---: | :--- | :---: |
+| `(0, 0)` | Siempre vale 0 | `0` (tierra) |
+| `(1, 1)` | Siempre vale 1 | `1` (+5 V) |
+| `(0, 1)` | Copia a `X` | `X` |
+| `(1, 0)` | Hace lo contrario de `X` | `X'` (con una NOT) |
+
+> 💡 Una función de *n* variables cabe en un MUX con *n − 1* selecciones. Cada entrada solo puede ser `0`, `1`, `X` o `X'`.
+
+### El mismo ventilador, ahora con un MUX 4:1
+
+`A` va a `S1`, `B` a `S0` y `C` entra por los datos:
+
+| A B | F con C=0 | F con C=1 | Qué hace F | Entrada |
+| :---: | :---: | :---: | :--- | :---: |
+| 0 0 | 1 | 1 | Siempre 1 | `I0 = 1` |
+| 0 1 | 0 | 0 | Siempre 0 | `I1 = 0` |
+| 1 0 | 1 | 0 | Contraria a C | `I2 = C'` |
+| 1 1 | 0 | 1 | Igual a C | `I3 = C` |
+
+**Comprobación**
+
+| A B C | Entrada elegida | Valor | F en la tabla | ¿Coincide? |
+| :---: | :---: | :---: | :---: | :---: |
+| 0 0 1 | `I0` | 1 | 1 | ✅ |
+| 0 1 1 | `I1` | 0 | 0 | ✅ |
+| 1 0 1 | `I2 = C'` | 0 | 0 | ✅ |
+| 1 1 1 | `I3 = C` | 1 | 1 | ✅ |
+
+<div align="center">
+  <img src="../Imagenes/Ejercicio_Invernadero_MUX4a1.png" alt="Ventilador del invernadero con un MUX 4:1" width="600">
+  <p><em>Figura 3: Ventilador con un MUX 4:1. A y B seleccionan, C entra por los datos y I2 pasa por una NOT.</em></p>
+</div>
+
+**Recursos usados:** 1 MUX 4:1 (medio 74LS153) y 1 NOT (74LS04).
+
+### Resultado
+
+La misma función se obtuvo de dos maneras:
+
+| | Método 1 | Método 2 |
+| :--- | :---: | :---: |
+| MUX usado | 8:1 | 4:1 |
+| NOT extra | 0 | 1 |
+| Entradas de datos | 8 fijas | 3 fijas y 1 con `C'` o `C` |
+
+---
+
+## ⚖️ Compuertas o MUX
+
+| Situación | Lo más cómodo |
+| :--- | :--- |
+| La función es corta y se simplifica a una o dos compuertas | Compuertas |
+| La función es desordenada y casi no se simplifica | **MUX** |
+| La función puede cambiar después | **MUX**: solo se cambian cables de datos |
+| Se quieren pocos integrados | **MUX** |
+
+---
+
+## 🔌 Notas para el montaje
+
+- Las entradas de datos sin usar se conectan siempre a `+5 V` o a tierra, nunca al aire.
+- En el 74LS151 y el 74LS153 la habilitación es activa en bajo, así que se lleva a tierra.
+- Para obtener `X'` se necesita una NOT (74LS04) entre la señal y la entrada.
+- Revisar en la hoja de datos los pines de `+5 V` y tierra, y poner un capacitor de 0,1 µF cerca del integrado.
+
+---
+
+## ✏️ Ejercicio propuesto: la bomba de riego
+
+**Enunciado.** Un sistema de riego tiene tres señales:
+
+- `A = 1`: modo manual activado.
+- `B = 1`: el suelo está seco.
+- `C = 1`: el tanque tiene agua.
+
+La bomba `F` debe encenderse cuando **exactamente una** de las dos condiciones `B` o `C` se cumple, sin importar el modo manual `A`.
+
+Se pide:
+
+1. La tabla de verdad de `F`.
+2. El circuito con un MUX 4:1 (`A` en `S1`, `B` en `S0` y `C` por los datos).
+3. Cuántas entradas de datos distintas aparecen y qué se puede concluir sobre el papel de `A`.
+
+**Tabla de verdad:**
+
+| A | B | C | F |
+| :---: | :---: | :---: | :---: |
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+**Parejas y entradas:**
+
+| A B | F con C=0 | F con C=1 | Entrada |
+| :---: | :---: | :---: | :---: |
+| 0 0 | 0 | 1 | `I0 = C` |
+| 0 1 | 1 | 0 | `I1 = C´` |
+| 1 0 | 0 | 1 | `I2 = C` |
+| 1 1 | 1 | 0 | `I3 = C´` |
+
+**Comprobación y conclusión:**
+
+- **Comprobación:** Si `A=0, B=0, C=1`, se elige `I0 = C = 1` (enciende). Si `A=1, B=1, C=1`, se elige `I3 = C' = 0` (apagada). Si `A=1, B=1, C=0`, se elige `I3 = C' = 1` (enciende).
+- **Conclusión:** Solo aparecen **2 entradas de datos distintas** (`C` y `C'`), porque `I0 = I2 = C` e `I1 = I3 = C'`. Como los pares con `A=0` son idénticos a los pares con `A=1`, se demuestra que `A` es una variable redundante (no influye en la salida `F = B ⊕ C`) y el circuito podría reducirse incluso a un MUX 2:1 usando solo `B` como selector.
+
