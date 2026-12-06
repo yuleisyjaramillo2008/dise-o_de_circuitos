@@ -873,7 +873,7 @@ Además de las 4 entradas BCD, traen tres pines de control:
 Para que funcione normal, conecta los tres a `+5 V`. Con las combinaciones `1010` a `1111` el integrado dibuja figuras raras, no dígitos. Confirma los pines en la hoja de datos.
 
 <div align="center">
-  <img src="../Imagenes/Display7seg_74LS47_circuito.jpg" alt="Circuito con 74LS47 y display de ánodo común" width="650">
+  <img src="../Imagenes/Display7seg_74LS47_circuito.png" alt="Circuito con 74LS47 y display de ánodo común" width="650">
   <p><em>Figura 21: Display de ánodo común controlado por un 74LS47 con cuatro interruptores BCD.</em></p>
 </div>
 
