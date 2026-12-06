@@ -4,6 +4,16 @@
 </div>
 
 ---
+## 🧭 INTRODUCCIÓN
+
+| Pareja | Bloque | Qué hace | Ejemplo cotidiano |
+| :--- | :--- | :--- | :--- |
+| Convertir representaciones | **Decodificador** | Número binario → una sola línea activa | Se marca el 14 en un casillero y se abre solo la puerta 14 |
+| Convertir representaciones | **Codificador** | Una línea activa → número binario | Se pulsa un botón de la máquina expendedora y el sistema anota el número del producto |
+| Encaminar datos | **MUX** | Varias entradas → una salida | El selector de entrada de un amplificador: llegan varias fuentes de audio y solo una suena |
+| Encaminar datos | **DEMUX** | Una entrada → varias salidas | Una manguera con llaves de paso que riega una sola maceta a la vez |
+
+---
 
 ## 🔀 Multiplexor (MUX)
 <div align="center">
