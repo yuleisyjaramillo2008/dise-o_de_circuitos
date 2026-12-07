@@ -1261,7 +1261,7 @@ La función es `F(A,B,C) = Σm(0, 1, 4, 7)`.
 | 1 1 1 | 111 | `I7` | 1 | 1 | ✅ |
 
 <div align="center">
-  <img src="../Imagenes/Ejercicio_Invernadero_MUX8a1.png" alt="Circuito del ventilador del invernadero con un MUX 8:1" width="600">
+  <img src="../Imagenes/Ejercicio_Invernadero_MUX8a1.jpeg" alt="Circuito del ventilador del invernadero con un MUX 8:1" width="600">
   <p><em>Figura 2: Ventilador del invernadero con un MUX 8:1. A, B y C en las selecciones y los datos fijos a 5 V o tierra.</em></p>
 </div>
 
