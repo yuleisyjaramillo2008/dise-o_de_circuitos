@@ -1032,7 +1032,33 @@ Se nombran de la **a** a la **g**: a (arriba), b (arriba derecha), c (abajo dere
   <p><em>Figura 19: Conexión interna de un display de cátodo común y de ánodo común.</em></p>
 </div>
 
-En un circuito real cada segmento lleva una resistencia en serie, de unos 220 a 330 Ω, para no quemar el LED.
+### Otro decodificador: el CD4511
+
+Además de la familia 74LS existe el **CD4511**, que es de la familia CMOS y maneja displays de cátodo común.
+
+| Integrado | Familia | Display | Salidas | Con los códigos `1010` a `1111` |
+| :--- | :---: | :--- | :--- | :--- |
+| 74LS47 | TTL | Ánodo común | Activas en bajo | Dibuja figuras raras |
+| 74LS48 | TTL | Cátodo común | Activas en alto | Dibuja figuras raras |
+| CD4511 | CMOS | Cátodo común | Activas en alto | Apaga el display |
+
+El CD4511 además tiene una entrada de memoria (`LE`) que congela el dígito mostrado. Y a diferencia de la familia TTL, en CMOS una entrada al aire queda indefinida, así que todas deben conectarse siempre.
+
+### 🔌 Resistencias del display
+
+Cada segmento es un LED, así que necesita una resistencia en serie para limitar la corriente:
+
+<div align="center">
+<pre><code>R = (V<sub>fuente</sub> − V<sub>LED</sub>) / I<sub>LED</sub></code></pre>
+</div>
+
+**Ejemplo.** Un LED de 1,9 V que debe llevar 8 mA con una fuente de 5 V:
+
+`R = (5 − 1,9) / 0,008 = 387,5 Ω`, y el valor comercial más cercano es **390 Ω**, con una corriente real de unos 7,9 mA.
+
+En la práctica se usaron resistencias de **330 Ω**: la corriente sube a unos 9,4 mA, dentro del rango seguro de un LED común (hasta unos 20 mA).
+
+> ⚠️ **Una resistencia por segmento (siete en total), nunca una sola en el terminal común.** Con una sola, la corriente se reparte entre los segmentos encendidos: el dígito 1 (dos segmentos) brillaría mucho más que el 8 (siete segmentos).
 
 ### Código BCD
 
@@ -1301,16 +1327,83 @@ La misma función se obtuvo de dos maneras:
 
 ---
 
-## ⚖️ Compuertas o MUX
+## 🧱 El camino clásico: con compuertas
 
-| Situación | Lo más cómodo |
-| :--- | :--- |
-| La función es corta y se simplifica a una o dos compuertas | Compuertas |
-| La función es desordenada y casi no se simplifica | **MUX** |
-| La función puede cambiar después | **MUX**: solo se cambian cables de datos |
-| Se quieren pocos integrados | **MUX** |
+Para comparar, la misma función del invernadero, `F(A,B,C) = Σm(0, 1, 4, 7)`, hecha con compuertas. Primero hay que simplificar con un mapa de Karnaugh:
+
+| A \ BC | 00 | 01 | 11 | 10 |
+| :---: | :---: | :---: | :---: | :---: |
+| **0** | 1 | 1 | 0 | 0 |
+| **1** | 1 | 0 | 1 | 0 |
+
+- Las filas 0 y 1 forman un grupo: `A'·B'`.
+- Las filas 0 y 4 forman otro (el mapa se "enrolla"): `B'·C'`.
+- La fila 7 no tiene vecinos con 1, queda sola: `A·B·C`.
+
+<div align="center">
+<pre><code>F = A'·B' + B'·C' + A·B·C</code></pre>
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Funcion_Karnaugh_invernadero.jpg" alt="Mapa de Karnaugh de la función del invernadero hecho a mano" width="450">
+  <p><em>Figura: Mapa de Karnaugh de F = Σm(0, 1, 4, 7) con sus tres grupos.</em></p>
+</div>
+
+**Recursos usados:** 3 NOT, 2 AND de 2 entradas, 1 AND de 3 entradas y 1 OR de 3 entradas (en el chip, dos OR de 2 entradas). Son **4 integrados**: 74LS04, 74LS08, 74LS11 y 74LS32.
 
 ---
+
+## 🔓 Método 3: decodificador 74LS138 + NAND
+
+El decodificador ya entrega los ocho minitérminos. Solo hay que juntar los de las filas donde `F` vale 1.
+
+**Pasos**
+
+1. Conectar las variables a las entradas de código: `A` al pin `C`, `B` al pin `B` y `C` al pin `A` del integrado.
+2. Habilitar el chip: `G1` a `+5 V`, `G2A'` y `G2B'` a tierra.
+3. Las filas donde `F` vale 1 son la 0, la 1, la 4 y la 7.
+4. Conectar `Y0'`, `Y1'`, `Y4'` e `Y7'` a una NAND de 4 entradas (74LS20).
+
+**Por qué funciona:** las salidas son activas en bajo, así que la elegida vale `0`. Una NAND entrega `1` si **alguna** de sus entradas vale `0`; es decir, `F = 1` cuando se elige cualquiera de esas cuatro filas.
+
+<div align="center">
+<pre><code>F = NAND(Y0', Y1', Y4', Y7')</code></pre>
+</div>
+
+**Comprobación**
+
+| A B C | Salida que vale 0 | Entradas de la NAND (`Y0'`, `Y1'`, `Y4'`, `Y7'`) | F |
+| :---: | :---: | :---: | :---: |
+| 0 0 1 | `Y1'` | 1, 0, 1, 1 | 1 |
+| 0 1 1 | `Y3'` | 1, 1, 1, 1 | 0 |
+| 1 0 0 | `Y4'` | 1, 1, 0, 1 | 1 |
+| 1 1 0 | `Y6'` | 1, 1, 1, 1 | 0 |
+| 1 1 1 | `Y7'` | 1, 1, 1, 0 | 1 |
+
+<div align="center">
+  <img src="../Imagenes/Funcion_74LS138_NAND.png" alt="74LS138 con una NAND de 4 entradas implementando la función del invernadero" width="600">
+  <p><em>Figura: Método 3. El 74LS138 con una NAND de 4 entradas conectada a Y0', Y1', Y4' e Y7'.</em></p>
+</div>
+
+**Recursos usados:** 74LS138 y 74LS20, es decir, 2 integrados y una sola compuerta.
+
+> 💡 **Truco:** si la función tuviera más unos que ceros, conviene tomar las filas donde `F` vale 0 y unirlas con una AND. Aquí serían las filas 2, 3, 5 y 6: `F = Y2'·Y3'·Y5'·Y6'`, porque esa AND vale 0 solo si se elige una de esas filas.
+
+---
+
+## ⚖️ La misma función de cuatro maneras
+
+| Forma | ¿Hay que simplificar? | Integrados para `F = Σm(0, 1, 4, 7)` | Si la función cambia |
+| :--- | :---: | :--- | :--- |
+| Compuertas | Sí (Karnaugh) | 4: 74LS04, 74LS08, 74LS11, 74LS32 | Se rediseña casi todo |
+| MUX 8:1 (Método 1) | No | 1: 74LS151 | Se cambian los cables de datos |
+| MUX 4:1 (Método 2) | No | 1 (medio 74LS153) más una NOT | Se cambian los cables de datos |
+| Decodificador + NAND (Método 3) | No | 2: 74LS138 y 74LS20 | Se cambian las salidas que llegan a la NAND |
+
+**Conclusión:** las tres formas con bloques funcionales usan menos integrados y no exigen simplificar. El MUX 8:1 es la más directa (un solo chip); el MUX 4:1 permite un MUX más chico a cambio de una NOT; y las compuertas dan la expresión mínima, pero con más cableado.
+
+---
+
 
 ## 🔌 Notas para el montaje
 
@@ -1363,4 +1456,20 @@ Se pide:
 
 - **Comprobación:** Si `A=0, B=0, C=1`, se elige `I0 = C = 1` (enciende). Si `A=1, B=1, C=1`, se elige `I3 = C' = 0` (apagada). Si `A=1, B=1, C=0`, se elige `I3 = C' = 1` (enciende).
 - **Conclusión:** Solo aparecen **2 entradas de datos distintas** (`C` y `C'`), porque `I0 = I2 = C` e `I1 = I3 = C'`. Como los pares con `A=0` son idénticos a los pares con `A=1`, se demuestra que `A` es una variable redundante (no influye en la salida `F = B ⊕ C`) y el circuito podría reducirse incluso a un MUX 2:1 usando solo `B` como selector.
+
+---
+
+## 📋 Resumen de la semana
+
+| Situación | Bloque | Integrado |
+| :--- | :--- | :--- |
+| Número de casillero → se abre solo esa puerta | Decodificador | 74LS138 (o 74LS139) |
+| Botón pulsado → número de producto | Codificador con prioridad | 74LS148 |
+| Elegir cuál de varias fuentes de audio suena | MUX | 74LS153 o 74LS151 |
+| Repartir una señal a una sola de varias salidas | DEMUX | 74LS138 (dato por una habilitación) |
+| Número BCD → dígito visible | Decodificador BCD a 7 segmentos | 74LS47 (ánodo común); 74LS48 o CD4511 (cátodo común) |
+| Función lógica sin simplificar | MUX o decodificador + NAND | 74LS151, 74LS153 o 74LS138 + 74LS20 |
+
+---
+
 
