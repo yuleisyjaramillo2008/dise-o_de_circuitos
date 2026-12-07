@@ -1478,8 +1478,6 @@ Se pide:
 
 ---
 
----
-
 ### Navegación
 
 <div align="center">
@@ -1493,8 +1491,8 @@ Se pide:
 <table border="0" cellspacing="10" cellpadding="10" align="center">
   <tr align="center">
     <td>
-      <a href="../../UNIDAD_1/Contenidos/Semana_4.md">
-        <img src="https://img.shields.io/badge/⬅️_SEMANA_4-2196F3?style=for-the-badge" alt="Ir a Semana 4">
+      <a href="../../UNIDAD_1/Contenidos/Semana_6.md">
+        <img src="https://img.shields.io/badge/⬅️_SEMANA_6-2196F3?style=for-the-badge" alt="Ir a Semana 6">
       </a>
     </td>
     <td>
