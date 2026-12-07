@@ -1500,7 +1500,7 @@ Durante el desarrollo y análisis práctico de los bloques combinacionales MSI d
 
 <div align="center">
   <a href="../Practicas/APE05_v2_Codificacion_decodificacion.pdf">
-    <img src="https://img.shields.io/badge/📂________VER_PRÁCTICA_APE_05_(PDF)________-9C27B0?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Ver Práctica APE 05" height="45">
+    <img src="https://img.shields.io/badge/📂%20%20%20%20VER%20PRÁCTICA%20APE%2005%20(PDF)%20%20%20%20-9C27B0?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Ver Práctica APE 05" height="45">
   </a>
 </div>
 
@@ -1521,6 +1521,13 @@ Durante el desarrollo y análisis práctico de los bloques combinacionales MSI d
     <td>
       <a href="./Semana_7">
         <img src="https://img.shields.io/badge/SEMANA_7_➡️-4CAF50?style=for-the-badge" alt="Ir a Semana 7">
+      </a>
+    </td>
+  </tr>
+  <tr align="center">
+    <td colspan="3">
+      <a href="../README.md">
+        <img src="https://img.shields.io/badge/💜_ÍNDICE_DE_LA_UNIDAD_2_(README)-673AB7?style=for-the-badge" alt="Regresar al README de Unidad 2">
       </a>
     </td>
   </tr>
