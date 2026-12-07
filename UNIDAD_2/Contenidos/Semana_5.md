@@ -1,5 +1,5 @@
-<div id="inicio" align="right">
-  <a href="#final">
+<div align="right">
+  <a href="#navegación">
     <img src="https://img.shields.io/badge/⬇️_IR_AL_FINAL-FF9800?style=for-the-badge" alt="Ir al final">
   </a>
 </div>
@@ -1478,4 +1478,34 @@ Se pide:
 
 ---
 
+---
 
+### Navegación
+
+<div align="center">
+  <a href="../Practicas/APE05_v2_Codificacion_decodificacion.pdf">
+    <img src="https://img.shields.io/badge/📂________VER_PRÁCTICA_APE_05_(PDF)________-9C27B0?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Ver Práctica APE 05" height="45">
+  </a>
+</div>
+
+<br>
+
+<table border="0" cellspacing="10" cellpadding="10" align="center">
+  <tr align="center">
+    <td>
+      <a href="../../UNIDAD_1/Contenidos/Semana_4.md">
+        <img src="https://img.shields.io/badge/⬅️_SEMANA_4-2196F3?style=for-the-badge" alt="Ir a Semana 4">
+      </a>
+    </td>
+    <td>
+      <a href="#-selección-y-codificación-de-datos-">
+        <img src="https://img.shields.io/badge/⬆️_SUBIR_AL_INICIO-4CAF50?style=for-the-badge" alt="Subir al inicio">
+      </a>
+    </td>
+    <td>
+      <a href="./Semana_7">
+        <img src="https://img.shields.io/badge/SEMANA_7_➡️-4CAF50?style=for-the-badge" alt="Ir a Semana 7">
+      </a>
+    </td>
+  </tr>
+</table>
