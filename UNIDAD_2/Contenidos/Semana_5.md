@@ -1,3 +1,10 @@
+<a name="inicio"></a>
+
+<div align="right">
+  <a href="#final">
+    <img src="https://img.shields.io/badge/⬇️_IR_AL_FINAL-FF9800?style=for-the-badge" alt="Ir al final">
+  </a>
+</div>
 <div align="center">
   <h1>⚡ SELECCIÓN Y CODIFICACIÓN DE DATOS ⚡</h1>
   <p><i>Unidad 1 • Semana 5 • Diseño de Circuitos Digitales</i></p>
