@@ -1478,6 +1478,24 @@ Se pide:
 
 ---
 
+---
+
+## ❓ Dudas Existentes
+
+Durante el desarrollo y análisis práctico de los bloques combinacionales MSI de esta semana, quedaron planteadas las siguientes inquietudes puntuales para profundizar en futuras prácticas:
+
+* **Retardos de propagación en cascada:** Al conectar múltiples multiplexores (`74LS151`) o decodificadores (`74LS138`) en cascada para ampliar el número de entradas o salidas, ¿cuánto afecta el retardo acumulado ($t_{pd}$) si se trabaja con frecuencias de reloj superiores a $1\text{ MHz}$ en protoboard?
+* **Manejo físico de pines no utilizados en TTL:** Aunque en la teoría se indica que una entrada al aire en familia `74LS` tiende a leerse como un nivel lógico alto (`1`), en el montaje físico real sobre protoboard, ¿es estrictamente obligatorio colocar resistencias *pull-up* de $1\text{ k}\Omega$ a $+5\text{ V}$ en los pines de habilitación que no cambian para evitar falsos disparos por ruido eléctrico?
+* **Disipación térmica del `74LS47` con display encendido:** Cuando el decodificador `74LS47` mantiene encendidos todos los segmentos simultáneamente (por ejemplo, al mostrar el dígito `8` durante varios minutos), ¿qué tanto influye reducir las resistencias limitadoras de $330\ \Omega$ a $220\ \Omega$ en el calentamiento del integrado sin comprometer su vida útil?
+
+---
+
+## 🤖 Declaración de Uso de Inteligencia Artificial
+
+> Por medio de la presente declaro que se ha utilizado la herramienta de inteligencia artificial **Gemini** (modelo de lenguaje grande / asistente de IA multimodal desarrollado por Google), la inteligencia artificial **Claude** para el apoyo en la estructura y el diseño visual del documento en Markdown, y **Bard** para la búsqueda y recopilación inicial de información e investigación correspondiente a la **Semana 5**, encargándose además únicamente de generar los enunciados base de los ejercicios propuestos. Sin embargo, se aclara que toda la información desarrollada, la resolución de los ejercicios, los ejemplos, simulaciones y análisis presentados en este cuaderno son **100 % de mi autoría, Yuleisy Jaramillo**.
+
+---
+
 ### Navegación
 
 <div align="center">
