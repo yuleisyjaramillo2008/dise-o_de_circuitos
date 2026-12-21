@@ -20,7 +20,7 @@
     <td bgcolor="#FFF3E0" width="220">
       <h4>🔶 SEMANA 7</h4>
       <p>Contadores y Registros<br><small>Diseño Secuencial</small></p>
-      <a href="./Contenidos/Semana_7">
+      <a href="./Contenidos/Semana_7.md">
         <img src="https://img.shields.io/badge/VER_GUÍA-FF9800?style=for-the-badge&logoColor=white" alt="Semana 7">
       </a>
     </td>
