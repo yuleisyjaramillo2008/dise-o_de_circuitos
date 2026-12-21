@@ -1520,7 +1520,7 @@ Durante el desarrollo y análisis práctico de los bloques combinacionales MSI d
     </td>
     <td>
       <a href="./Semana_7">
-        <img src="https://img.shields.io/badge/SEMANA_7_➡️-4CAF50?style=for-the-badge" alt="Ir a Semana 7">
+        <img src="https://img.shields.io/badge/SEMANA_7_➡️-4CAF50?style=for-the-badge" alt="Ir a Semana 7.md">
       </a>
     </td>
   </tr>
