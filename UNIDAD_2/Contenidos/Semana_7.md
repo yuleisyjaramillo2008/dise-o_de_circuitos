@@ -457,5 +457,112 @@ La clave para entender este circuito es recordar la regla de oro de la compuerta
   <sub>✦ • ✦ • ✦</sub>
 </div>
 
+---
 
+## ⚠️ El estado prohibido y la carrera
+
+### 🚫 Por qué existe
+
+Cuando S y R son 1 a la vez, ambas compuertas NOR reciben un 1 dominante y sus salidas valen 0. Q y Q' dejan de ser complementarias, y eso rompe la propia definición de latch: Q' debía ser el inverso de Q. Mientras S y R sigan en 1 el circuito es estable, pero la situación es lógicamente inválida.
+
+---
+
+### 🏁 El problema real: soltar las entradas
+
+El problema aparece al abandonar ese estado. Si S y R pasan a 0 **exactamente al mismo tiempo**, las dos compuertas ven a la vez que su entrada de control se relaja. Ambas intentan subir a 1, cada una reduce la condición de la otra, y el resultado final depende de pequeñas diferencias de retardo: es una **carrera** y el resultado es impredecible. Si en cambio una entrada se suelta antes, esa pierde y manda la que sigue activa.
+
+<div align="center">
+
+| Desde `S = R = 1` ... | 🟠 En el latch NOR | 🔵 En el latch NAND *(desde `S' = R' = 0`)* |
+| :--- | :---: | :---: |
+| Se suelta primero la entrada R (o R') | Queda `S = 1`: `Q = 1` | Queda `S' = 0`: `Q = 1` |
+| Se suelta primero la entrada S (o S') | Queda `R = 1`: `Q = 0` | Queda `R' = 0`: `Q = 0` |
+| Se sueltan a la vez | Indefinido | Indefinido |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/carrera_latch.png" alt="Diagrama de tiempos mostrando la condición de carrera al soltar S y R a la vez" width="460">
+  <p><em>Figura: Condición de carrera al soltar ambas entradas simultáneamente.</em></p>
+</div>
+
+<br>
+
+> [!CAUTION]
+> **🛑 Regla de diseño**
+>
+> Se debe garantizar `S·R = 0` (o `S'·R'` siempre distinto de 0 en NAND) con el diseño del circuito de control, no confiando en que el usuario no pulse ambos botones.
+
+---
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 5 ⚡</h3>
+  <sub>Práctica de estado prohibido, carreras y lógica de prioridad</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 5.1 · Soltar los botones en un latch NAND
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un latch con NAND tiene <code>S' = R' = 0</code>. Determine <code>Q</code> en estos tres casos: a) <code>S'</code> pasa a 1 y <code>R'</code> sigue en 0; b) <code>R'</code> pasa a 1 y <code>S'</code> sigue en 0; c) ambos pasan a 1 a la vez.
+</div>
+
+<div align="center">
+
+| Inciso | Estado resultante | Proceso | Respuesta |
+| :---: | :---: | :--- | :---: |
+| **a)** | `S' = 1`, `R' = 0` | Queda `S' = 1, R' = 0`: es la condición de reset, entonces `Q = 0`. | **`Q = 0`** |
+| **b)** | `S' = 0`, `R' = 1` | Queda `S' = 0, R' = 1`: es la condición de set, entonces `Q = 1`. | **`Q = 1`** |
+| **c)** | `S' = 1`, `R' = 1` | Los dos entran en memoria a la vez: carrera. | **indefinido** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> a) <code>Q = 0</code>; b) <code>Q = 1</code>; c) indefinido.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 5.2 · Evitar el estado prohibido con lógica de prioridad
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Se desea que un latch SR con NOR nunca reciba <code>S = R = 1</code> y que, si el usuario pulsa ambos botones (<code>s</code> y <code>r</code>), prevalezca el reset. Obtenga las ecuaciones de las entradas del latch y compruébelas.
+</div>
+
+* **Reset prioritario:** `R = r` (siempre pasa).
+* **S solo pasa si `r` no está pulsado:** `S = s · r'`.
+* **Comprobación:** `s = 1, r = 1 → S = 1·0 = 0, R = 1 → reset`. `s = 1, r = 0 → S = 1, R = 0 → set`. `s = 0, r = 1 → S = 0, R = 1 → reset`. `s = 0, r = 0 → memoria`.
+
+<div align="center">
+
+| `s` | `r` | `S` | `R` | Acción |
+| :---: | :---: | :---: | :---: | :---: |
+| `0` | `0` | `0` | `0` | 🟣 Memoria |
+| `1` | `0` | `1` | `0` | 🟢 Set |
+| `0` | `1` | `0` | `1` | 🔴 Reset |
+| `1` | `1` | `0` | `1` | 🔴 Reset (prioridad) |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/prioridad_reset.png" alt="Circuito de lógica de prioridad de reset antes del latch SR" width="460">
+  <p><em>Figura: Circuito de protección con prioridad al reset (S = s · r', R = r).</em></p>
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>S = s · r'</code> y <code>R = r</code>. Con ellas <code>S</code> y <code>R</code> nunca valen 1 a la vez.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
 
