@@ -344,15 +344,15 @@ La clave para entender este circuito es recordar la regla de oro de la compuerta
   <strong>Traducción simple:</strong> El nuevo valor (<code>Q<sup>+</sup></code>) será <code>1</code> si hay una orden de <strong>Set</strong> (<code>S = 1</code>), <em>o</em> si el circuito ya guardaba un <code>1</code> (<code>Q = 1</code>) y nadie pidió <strong>Reset</strong> (<code>R' = 1</code>).
 </div>
 
-<div style="background-color: #fff4e5; border-left: 5px solid #ff9800; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
-  <strong style="color: #b25e00; font-size: 1.05em;">💡 Analogía:</strong><br>
-  Es como el interruptor de una sala con <strong>dos botones</strong>: uno <strong>verde</strong> que enciende (<code>S</code>) y uno <strong>rojo</strong> que apaga (<code>R</code>). La luz queda tal como la dejó el último botón; soltar los botones (<code>S = R = 0</code>) no la cambia.
-</div>
+> [!WARNING]
+> **💡 Analogía:**
+>
+> Es como el interruptor de una sala con **dos botones**: uno **verde** que enciende (`S`) y uno **rojo** que apaga (`R`). La luz queda tal como la dejó el último botón; soltar los botones (`S = R = 0`) no la cambia.
 
-<div style="background-color: #e8f1ff; border-left: 5px solid #0d6efd; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
-  <strong style="color: #084298; font-size: 1.05em;">⏱️ Retardo de respuesta:</strong><br>
-  Después de un <strong>Set</strong>, primero cambia <strong><code>Q'</code></strong> (una compuerta, <code>1 · t<sub>pd</sub></code>) y luego ese cambio viaja para actualizar <strong><code>Q</code></strong> (otra compuerta, <code>1 · t<sub>pd</sub></code>). Por eso el latch se estabiliza por completo tras <strong><code>2 · t<sub>pd</sub></code></strong>.
-</div>
+> [!NOTE]
+> **⏱️ Retardo de respuesta:**
+>
+> Después de un **Set**, primero cambia **`Q'`** (una compuerta, `1 · tₚd`) y luego ese cambio viaja para actualizar **`Q`** (otra compuerta, `1 · tₚd`). Por eso el latch se estabiliza por completo tras **`2 · tₚd`**.
 
 ---
 
