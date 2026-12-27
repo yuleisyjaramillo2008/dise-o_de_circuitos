@@ -45,7 +45,7 @@
 </div>
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 1⚡</h3>
   <sub>Práctica de Lógica Combinacional vs. Secuencial</sub>
 </div>
 
@@ -148,13 +148,13 @@ La palabra **biestable** significa literalmente "dos estados estables" que son l
 Es por eso que para cambiar el dato de memoria se remplaza los inversores (NOT) por compuertas lógicas que tengan una entrada extra (NOR o NAND).Una entrada sigue haciendo el lao de realimentación para recordar, y la otra entrada sirve para meter órdenes desde afuera. <br>
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 2 ⚡</h3>
   <sub>Práctica de Realimentación, Consistencia y Capacidad de Memoria</sub>
 </div>
 
 <br>
 
-### 🔹 Verificar la consistencia de un lazo
+### 🔹 Ejercicio 2.1 · Verificar la consistencia de un lazo
 
 <div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
   <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
@@ -178,7 +178,7 @@ Es por eso que para cambiar el dato de memoria se remplaza los inversores (NOT) 
 
 ---
 
-### 🔹 Capacidad de almacenamiento
+### 🔹 Ejercicio 2.2 · Capacidad de almacenamiento
 
 <div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
   <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
@@ -206,13 +206,3 @@ Es por eso que para cambiar el dato de memoria se remplaza los inversores (NOT) 
 <div align="center">
   <sub>✦ • ✦ • ✦</sub>
 </div>
-```[cite: 12]
-
-
-
-
-
-
-
-
-
