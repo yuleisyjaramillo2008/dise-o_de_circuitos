@@ -307,3 +307,155 @@ En una compuerta hay un valor de entrada que **decide por sí solo** la salida, 
   <sub>✦ • ✦ • ✦</sub>
 </div>
 
+---
+
+## 🔒 Latch SR con compuertas NOR
+
+### 🛠️ Cómo está construido
+
+Dos compuertas **NOR** se conectan **en cruz**: la salida de cada una regresa como entrada de la otra. Las dos entradas libres se llaman **`S`** (*Set*, poner a `1`) y **`R`** (*Reset*, poner a `0`), y las dos salidas son **`Q`** y **`Q'`**, que normalmente son complementarias (si una vale `1`, la otra vale `0`).
+
+<div align="center">
+  <img src="../Imagenes/NOR.png" alt="Latch SR con dos compuertas NOR" width="420">
+  <p><em>Figura: Latch SR construido con dos compuertas NOR conectadas en cruz.</em></p>
+</div>
+
+---
+
+### ⚙️ Cómo funciona
+
+La clave para entender este circuito es recordar la regla de oro de la compuerta **NOR**: **un `1` es dominante (fuerza la salida a `0`)** y **un `0` es reposo (deja que actúe como inversor)**.
+
+| Entrada `S` | Entrada `R` | Salida siguiente (`Q`) | Salida (`Q'`) | Acción | ¿Qué pasa por dentro? |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| **`0`** | **`0`** | **`Q`** *(sin cambio)* | **`Q'`** | 🟣 **Memoria** | Ambas NOR están en reposo (`0`) y actúan como inversores; el lazo sostiene el último valor guardado. |
+| **`1`** | **`0`** | **`1`** | **`0`** | 🟢 **Set** *(poner a 1)* | `S = 1` domina en la NOR inferior y fuerza `Q' = 0`. Ese `0` sube a la NOR superior junto con `R = 0`, generando `Q = 1`. |
+| **`0`** | **`1`** | **`0`** | **`1`** | 🔴 **Reset** *(poner a 0)* | Por simetría, `R = 1` domina en la NOR superior y fuerza `Q = 0`. Ese `0` baja a la NOR inferior junto con `S = 0`, generando `Q' = 1`. |
+| **`1`** | **`1`** | **`0`** | **`0`** | ⚠️ **Prohibido** | Los dos `1` dominantes obligan a ambas compuertas a dar **`Q = Q' = 0`**, rompiendo la regla de que son opuestas. *(Se evita porque al soltar ambos botones a la vez el estado queda impredecible)*. |
+
+<br>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">🧮 Ecuación característica:</strong><br>
+  Válida siempre que <code>S</code> y <code>R</code> nunca valgan <code>1</code> al mismo tiempo (es decir, <code>S · R = 0</code>):<br>
+  <div align="center" style="font-size: 1.15em; margin: 8px 0;">
+    <strong><code>Q<sup>+</sup> = S + R' · Q</code></strong>
+  </div>
+  <strong>Traducción simple:</strong> El nuevo valor (<code>Q<sup>+</sup></code>) será <code>1</code> si hay una orden de <strong>Set</strong> (<code>S = 1</code>), <em>o</em> si el circuito ya guardaba un <code>1</code> (<code>Q = 1</code>) y nadie pidió <strong>Reset</strong> (<code>R' = 1</code>).
+</div>
+
+<div style="background-color: #fff4e5; border-left: 5px solid #ff9800; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #b25e00; font-size: 1.05em;">💡 Analogía:</strong><br>
+  Es como el interruptor de una sala con <strong>dos botones</strong>: uno <strong>verde</strong> que enciende (<code>S</code>) y uno <strong>rojo</strong> que apaga (<code>R</code>). La luz queda tal como la dejó el último botón; soltar los botones (<code>S = R = 0</code>) no la cambia.
+</div>
+
+<div style="background-color: #e8f1ff; border-left: 5px solid #0d6efd; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #084298; font-size: 1.05em;">⏱️ Retardo de respuesta:</strong><br>
+  Después de un <strong>Set</strong>, primero cambia <strong><code>Q'</code></strong> (una compuerta, <code>1 · t<sub>pd</sub></code>) y luego ese cambio viaja para actualizar <strong><code>Q</code></strong> (otra compuerta, <code>1 · t<sub>pd</sub></code>). Por eso el latch se estabiliza por completo tras <strong><code>2 · t<sub>pd</sub></code></strong>.
+</div>
+
+---
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 4 ⚡</h3>
+  <sub>Práctica de Latch SR con compuertas NOR</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 4.1 · Arranque y paro de un motor
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un motor se controla con un <strong>latch SR de compuertas NOR</strong>: el botón de <strong>arranque</strong> va a <code>S</code>, el de <strong>paro</strong> a <code>R</code> y el motor se conecta a <code>Q</code>. Los botones se pulsan en 9 intervalos según la tabla. Determine <code>Q</code> y <code>Q'</code> en cada intervalo y la acción que corresponde.
+</div>
+
+<div align="center">
+
+| Intervalo | `S` *(arranque)* | `R` *(paro)* | `Q` *(motor)* | `Q'` | Acción |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `0` | `1` | **`0`** | `1` | 🔴 Paro *(Reset)* |
+| **2** | `1` | `0` | **`1`** | `0` | 🟢 Arranque *(Set)* |
+| **3** | `1` | `0` | **`1`** | `0` | 🟢 Arranque sostenido |
+| **4** | `0` | `0` | **`1`** | `0` | 🟣 Memoria *(motor sigue)* |
+| **5** | `0` | `1` | **`0`** | `1` | 🔴 Paro *(Reset)* |
+| **6** | `0` | `0` | **`0`** | `1` | 🟣 Memoria *(apagado)* |
+| **7** | `1` | `0` | **`1`** | `0` | 🟢 Arranque *(Set)* |
+| **8** | `0` | `0` | **`1`** | `0` | 🟣 Memoria *(encendido)* |
+| **9** | `0` | `1` | **`0`** | `1` | 🔴 Paro *(Reset)* |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Ejercicio_4.1.png" alt="Diagrama de tiempos del ejercicio 4.1" width="520">
+  <p><em>Figura: Diagrama de tiempos — Solución del ejercicio 4.1.</em></p>
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>Q = 0, 1, 1, 1, 0, 0, 1, 1, 0</code> y <code>Q'</code> es su complemento. El motor está <strong>encendido</strong> en los intervalos <strong>2, 3, 4, 7 y 8</strong>
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 4.2 · Verificar la ecuación característica
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Compruebe que <strong><code>Q<sup>+</sup> = S + R' · Q</code></strong> reproduce la tabla del latch SR con NOR para todas las combinaciones de <code>S</code>, <code>R</code> y <code>Q</code>.
+</div>
+
+<div align="center">
+
+| `S` | `R` | `Q` *(actual)* | Evaluación: `S + R' · Q` | `Q` siguiente (`Q⁺`) | Observación |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| `0` | `0` | `0` | `0 + 1 · 0 = 0` | **`0`** | 🟣 Memoria |
+| `0` | `0` | `1` | `0 + 1 · 1 = 1` | **`1`** | 🟣 Memoria |
+| `0` | `1` | `0` | `0 + 0 · 0 = 0` | **`0`** | 🔴 Reset |
+| `0` | `1` | `1` | `0 + 0 · 1 = 0` | **`0`** | 🔴 Reset |
+| `1` | `0` | `0` | `1 + 1 · 0 = 1` | **`1`** | 🟢 Set |
+| `1` | `0` | `1` | `1 + 1 · 1 = 1` | **`1`** | 🟢 Set |
+| `1` | `1` | `0` | *No aplica* | **`—`** | ⚠️ Prohibido |
+| `1` | `1` | `1` | *No aplica* | **`—`** | ⚠️ Prohibido |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> La ecuación coincide con la tabla en las <strong>seis filas válidas</strong>. En las dos filas con <code>S = R = 1</code> el latch está en <strong>estado prohibido</strong>.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 4.3 · Tiempo de estabilización
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Cada compuerta NOR de un latch tarda <strong>12 ns</strong>. Con el latch en <code>Q = 0</code>, se aplica <code>S = 1</code> con <code>R = 0</code>. ¿En qué instante cambia <code>Q'</code> y en cuál <code>Q</code>?
+</div>
+
+<div align="center">
+
+| Paso | Qué ocurre | Compuertas recorridas | Tiempo acumulado |
+| :---: | :--- | :---: | :---: |
+| **1°** | Con `S = 1`, la NOR de `Q'` tiene un `1` dominante: **`Q'` cae a `0`** | 1 compuerta | **`12 ns`** |
+| **2°** | La NOR de `Q` recibe `R = 0` y `Q' = 0`, por lo que entrega **`Q = 1`** | 2 compuertas (`12 + 12`) | **`24 ns`** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <strong><code>Q'</code></strong> cambia a <code>0</code> a los <strong>12 ns</strong> y <strong><code>Q</code></strong> cambia a <code>1</code> a los <strong>24 ns</strong>.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
+
+
