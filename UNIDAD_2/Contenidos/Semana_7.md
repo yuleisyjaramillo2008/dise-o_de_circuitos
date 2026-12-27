@@ -127,12 +127,87 @@ Supongamos que el nodo A vale 1: el primer inversor produce 0, el segundo convie
 
 #### 🟢 Número de inversores PAR
 Como el ejemplo anterior ***"dos inversores"*** el valor que regresa al nodo es el mismo por lo tanto el lazo es estable y hay **MEMORIA**.  
+<div align="center">
+  <img src="../Imagenes/par_inversores.png" alt="Lazo con número par de inversores" width="500">
+  <p><em>Figura: Lazo con un número par de inversores (estable / memoria).</em></p>
+</div>
+
 #### 🔴 Número de inversores IMPAR
 > **💡 Recordatorio: ¿Qué es un oscilador?**
 >
 > Es un circuito que **nunca se estabiliza** en un solo valor (0 o 1), sino que cambia constantemente de estado (de `0` a `1` y de `1` a `0`) generando una señal repetitiva de pulsos.
 <br>
 Con un numero impar de inversores el número regresa invertido, de esta manera el nodo cambia cada que el valor da una vuelta y regresa otra vez, por lo tanto nunca se estabiliza: el ***circuito se convierte en un oscilador***. 
+<div align="center">
+  <img src="../Imagenes/impar_inversores.png" alt="Lazo con número impar de inversores" width="500">
+  <p><em>Figura: Lazo con un número impar de inversores (oscilador).</em></p>
+</div>
+
+### Biestables y capacidad de memoria
+La palabra **biestable** significa literalmente "dos estados estables" que son los que tiene un lazo par (el nodo vale 0 o vale 1) que almacena 1 bit. Mientras el lazo no se perturbe mantiene su valor guardado. <br>
+Es por eso que para cambiar el dato de memoria se remplaza los inversores (NOT) por compuertas lógicas que tengan una entrada extra (NOR o NAND).Una entrada sigue haciendo el lao de realimentación para recordar, y la otra entrada sirve para meter órdenes desde afuera. <br>
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <sub>Práctica de Realimentación, Consistencia y Capacidad de Memoria</sub>
+</div>
+
+<br>
+
+### 🔹 Verificar la consistencia de un lazo
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  En un lazo de 4 inversores se supone que la entrada del primero vale <code>1</code>. Calcule el valor en la salida de cada inversor y decida si el supuesto es consistente. Repita con 5 inversores.
+</div>
+
+<div align="center">
+
+| Lazo | Supuesto inicial | Recorrido paso a paso | Valor que regresa | ¿Coincide? | Resultado |
+| :---: | :---: | :--- | :---: | :---: | :---: |
+| **4 inversores (Par)** | `1` | `1 → 0 → 1 → 0 → 1` | **`1`** | ✅ Sí (Consistente) | 🟢 **Estable (Memoria)** |
+| **5 inversores (Impar)** | `1` | `1 → 0 → 1 → 0 → 1 → 0` | **`0`** | ❌ No (Inconsistente) | 🔴 **Oscilador** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> Con <strong>4 inversores</strong> el lazo es estable (<strong>memoria</strong>). Con <strong>5 inversores</strong> no existe valor estable (<strong>oscilador</strong>).
+</div>
+
+<br>
+
+---
+
+### 🔹 Capacidad de almacenamiento
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  ¿Cuántos estados distintos puede guardar un banco de 6 biestables y cuántos bits son?
+</div>
+
+<div align="center">
+
+| Dato | Cálculo / Explicación | Valor |
+| :--- | :--- | :---: |
+| **Capacidad en bits (<em>n</em>)** | Cada biestable almacena 1 bit (2 estados posibles) | **6 bits** |
+| **Combinaciones (2<sup>n</sup>)** | <code>2 · 2 · 2 · 2 · 2 · 2 = 2<sup>6</sup></code> | **64 estados** |
+| **Rango de valores** | Contando desde el cero | **`0` a `63`** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> Guarda <strong>6 bits</strong> y puede representar <strong>64 estados distintos</strong> (del <code>0</code> al <code>63</code>).
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+```[cite: 12]
+
 
 
 
