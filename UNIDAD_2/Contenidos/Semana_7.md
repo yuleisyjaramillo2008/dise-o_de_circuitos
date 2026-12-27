@@ -219,3 +219,16 @@ En una compuerta hay un valor de entrada que **decide por sí solo** la salida, 
 <div align="center">
   <img src="../Imagenes/NAND_0.png" alt="NAND con un 0: siempre da 1" width="280">
 </div>
+
+Por otro lado tenemos el valor de **reposo:** donde la compuerta deja pasar la otra entrada pero invertida. <br>
+* **NOR:** Si la entrada es **0** revierte el valor de la otra entrada.
+<div align="center">
+  <img src="../Imagenes/NOR_0.png" alt="NOR con un 0: invierte A" width="280">
+</div>
+
+* **NAND:** Si la entrada es **1** revierte el valor de la otra entrada.
+<div align="center">
+  <img src="../Imagenes/NAND_1.png" alt="NAND con un 1: invierte A" width="280">
+</div>
+
+
