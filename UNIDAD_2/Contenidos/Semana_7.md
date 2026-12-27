@@ -123,7 +123,7 @@ Si conectamos la salida de un inversor a la entrada de otro, y la salida de este
   <p><em>Figura: Lazo de dos inversores.</em></p>
 </div>
 
-Supongamos que el nodo A vale 1: el primer inversor produce 0, el segundo convierte ese 0 en 1 y devuelve un 1 al nodo. El valor que egresa coincide con el supuesto: el lazo es **consistente** y se sostiene solo. <br>
+Supongamos que el nodo A vale 1: el primer inversor produce 0, el segundo convierte ese 0 en 1 y devuelve un 1 al nodo. El valor que regresa coincide con el supuesto: el lazo es **consistente** y se sostiene solo. <br>
 
 #### 🟢 Número de inversores PAR
 Como el ejemplo anterior ***"dos inversores"*** el valor que regresa al nodo es el mismo por lo tanto el lazo es estable y hay **MEMORIA**.  
@@ -137,15 +137,15 @@ Como el ejemplo anterior ***"dos inversores"*** el valor que regresa al nodo es 
 >
 > Es un circuito que **nunca se estabiliza** en un solo valor (0 o 1), sino que cambia constantemente de estado (de `0` a `1` y de `1` a `0`) generando una señal repetitiva de pulsos.
 <br>
-Con un numero impar de inversores el número regresa invertido, de esta manera el nodo cambia cada que el valor da una vuelta y regresa otra vez, por lo tanto nunca se estabiliza: el ***circuito se convierte en un oscilador***. 
+Con un número impar de inversores el número regresa invertido, de esta manera el nodo cambia cada que el valor da una vuelta y regresa otra vez, por lo tanto nunca se estabiliza: el ***circuito se convierte en un oscilador***. 
 <div align="center">
   <img src="../Imagenes/impar_inversores.png" alt="Lazo con número impar de inversores" width="500">
   <p><em>Figura: Lazo con un número impar de inversores (oscilador).</em></p>
 </div>
 
-### Biestables y capacidad de memoria
+### 💾 Biestables y capacidad de memoria
 La palabra **biestable** significa literalmente "dos estados estables" que son los que tiene un lazo par (el nodo vale 0 o vale 1) que almacena 1 bit. Mientras el lazo no se perturbe mantiene su valor guardado. <br>
-Es por eso que para cambiar el dato de memoria se remplaza los inversores (NOT) por compuertas lógicas que tengan una entrada extra (NOR o NAND).Una entrada sigue haciendo el lao de realimentación para recordar, y la otra entrada sirve para meter órdenes desde afuera. <br>
+Es por eso que para cambiar el dato de memoria se reemplaza los inversores (NOT) por compuertas lógicas que tengan una entrada extra (NOR o NAND). Una entrada sigue haciendo el lazo de realimentación para recordar, y la otra entrada sirve para meter órdenes desde afuera. <br>
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
   <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 2 ⚡</h3>
@@ -205,4 +205,17 @@ Es por eso que para cambiar el dato de memoria se remplaza los inversores (NOT) 
 
 <div align="center">
   <sub>✦ • ✦ • ✦</sub>
+</div>
+
+## Compuertas NOR y NAND como inversores con intorruptor
+### El valor dominante 
+En una compuerta hay un valor de entrada que **decide por sí solo** la salida, sin importar la otra entrada: <br>
+* **NOR:** Basta un **1** para que la salida sea 0.
+<div align="center">
+  <img src="../Imagenes/NOR_1.png" alt="NOR con un 1: siempre da 0" width="280">
+</div>
+
+* **NAND:** Basta un **0** para que la salida sea 1.
+<div align="center">
+  <img src="../Imagenes/NAND_0.png" alt="NAND con un 0: siempre da 1" width="280">
 </div>
