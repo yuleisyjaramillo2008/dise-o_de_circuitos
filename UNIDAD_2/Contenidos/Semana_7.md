@@ -236,3 +236,74 @@ En una compuerta hay un valor de entrada que **decide por sí solo** la salida, 
 | <img src="../Imagenes/NOR_0.png" alt="NOR con un 0: invierte A" width="260"> | <img src="../Imagenes/NAND_1.png" alt="NAND con un 1: invierte A" width="260"> |
 
 </div>
+
+> [!NOTE]
+> **Por qué importa**
+>
+> Reemplazar los inversores del lazo por NOR o NAND permite que una entrada de control, cuando se activa, **fuerce** la salida a un valor (escribir en la memoria) y, cuando está en reposo, deje que el lazo se sostenga solo (retener). Esa es la idea de los latches.
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 3 ⚡</h3>
+  <sub>Práctica de compuertas NOR y NAND como inversores con interruptor</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 3.1 · Efecto de una entrada de control
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Complete la salida de cada compuerta (<code>A</code> es el dato, <code>X</code> es el control):<br>
+  <strong>a)</strong> NOR con <code>X = 0</code>, <code>A = 1</code>; &nbsp;
+  <strong>b)</strong> NOR con <code>X = 1</code>, <code>A = 0</code>; &nbsp;
+  <strong>c)</strong> NAND con <code>X = 1</code>, <code>A = 0</code>; &nbsp;
+  <strong>d)</strong> NAND con <code>X = 0</code>, <code>A = 1</code>.
+</div>
+
+<div align="center">
+
+| Inciso | Compuerta | Control (`X`) | Dato (`A`) | Rol de `X` | Operación | Salida |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **a)** | **NOR** | `0` | `1` | Reposo (invierte `A`) | `NOR(0, 1)` | **`0`** *(invierte)* |
+| **b)** | **NOR** | `1` | `0` | Dominante (fuerza `0`) | `NOR(1, 0)` | **`0`** *(forzada)* |
+| **c)** | **NAND** | `1` | `0` | Reposo (invierte `A`) | `NAND(1, 0)` | **`1`** *(invierte)* |
+| **d)** | **NAND** | `0` | `1` | Dominante (fuerza `1`) | `NAND(0, 1)` | **`1`** *(forzada)* |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <strong>a)</strong> <code>0</code> (invierte); &nbsp; <strong>b)</strong> <code>0</code> (forzada); &nbsp; <strong>c)</strong> <code>1</code> (invierte); &nbsp; <strong>d)</strong> <code>1</code> (forzada).
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 3.2 · Un inversor con compuertas NAND
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Solo se dispone de un <strong>74LS00</strong> (4 compuertas NAND). Indique dos maneras de obtener un inversor.
+</div>
+
+<div align="center">
+
+| Manera | Conexión | Expresión | Prueba con `A = 0` | Prueba con `A = 1` |
+| :---: | :--- | :---: | :---: | :---: |
+| **1** | Unir las dos entradas | `NAND(A, A) = A'` | `NAND(0, 0) = 1` | `NAND(1, 1) = 0` |
+| **2** | Dejar una entrada fija en `1` (reposo) y usar la otra como dato | `NAND(A, 1) = A'` | `NAND(0, 1) = 1` | `NAND(1, 1) = 0` |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> Un inversor es una <strong>NAND</strong> con las entradas unidas o con una entrada conectada a <code>1</code>.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
