@@ -207,28 +207,32 @@ Es por eso que para cambiar el dato de memoria se reemplaza los inversores (NOT)
   <sub>✦ • ✦ • ✦</sub>
 </div>
 
-## Compuertas NOR y NAND como inversores con intorruptor
-### El valor dominante 
-En una compuerta hay un valor de entrada que **decide por sí solo** la salida, sin importar la otra entrada: <br>
-* **NOR:** Basta un **1** para que la salida sea 0.
+## 🔀 Compuertas NOR y NAND como inversores con interruptor
+
+### 🎯 El valor dominante
+
+En una compuerta hay un valor de entrada que **decide por sí solo** la salida, sin importar la otra entrada:
+
 <div align="center">
-  <img src="../Imagenes/NOR_1.png" alt="NOR con un 1: siempre da 0" width="280">
+
+| 🟠 Compuerta NOR | 🔵 Compuerta NAND |
+| :---: | :---: |
+| Basta un **`1`** para que la salida sea **`0`**. | Basta un **`0`** para que la salida sea **`1`**. |
+| <img src="../Imagenes/NOR_1.png" alt="NOR con un 1: siempre da 0" width="260"> | <img src="../Imagenes/NAND_0.png" alt="NAND con un 0: siempre da 1" width="260"> |
+
 </div>
 
-* **NAND:** Basta un **0** para que la salida sea 1.
+<br>
+
+> **💡 Valor de reposo**
+>
+> Por otro lado tenemos el valor de **reposo:** donde la compuerta deja pasar la otra entrada pero invertida.
+
 <div align="center">
-  <img src="../Imagenes/NAND_0.png" alt="NAND con un 0: siempre da 1" width="280">
+
+| 🟠 Compuerta NOR | 🔵 Compuerta NAND |
+| :---: | :---: |
+| Si la entrada es **`0`** revierte el valor de la otra entrada. | Si la entrada es **`1`** revierte el valor de la otra entrada. |
+| <img src="../Imagenes/NOR_0.png" alt="NOR con un 0: invierte A" width="260"> | <img src="../Imagenes/NAND_1.png" alt="NAND con un 1: invierte A" width="260"> |
+
 </div>
-
-Por otro lado tenemos el valor de **reposo:** donde la compuerta deja pasar la otra entrada pero invertida. <br>
-* **NOR:** Si la entrada es **0** revierte el valor de la otra entrada.
-<div align="center">
-  <img src="../Imagenes/NOR_0.png" alt="NOR con un 0: invierte A" width="280">
-</div>
-
-* **NAND:** Si la entrada es **1** revierte el valor de la otra entrada.
-<div align="center">
-  <img src="../Imagenes/NAND_1.png" alt="NAND con un 1: invierte A" width="280">
-</div>
-
-
