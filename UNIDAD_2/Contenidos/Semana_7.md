@@ -115,15 +115,29 @@
 
 ### 🔗 Un lazo de inversores
 
-<div style="background-color: #f0f7ff; border-left: 5px solid #0066cc; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
-  <strong style="color: #004c99; font-size: 1.05em;">📘 Concepto:</strong><br>
-  Si conectamos la salida de un inversor a la entrada de otro, y la salida de este de vuelta a la entrada del primero, se forma un lazo.
-</div>
+#### 📘 Concepto:
+Si conectamos la salida de un inversor a la entrada de otro, y la salida de este de vuelta a la entrada del primero, se forma un lazo.
 
 <div align="center">
   <img src="../Imagenes/dos_inversores.png" alt="Lazo de dos inversores" width="500">
   <p><em>Figura: Lazo de dos inversores.</em></p>
 </div>
+
+Supongamos que el nodo A vale 1: el primer inversor produce 0, el segundo convierte ese 0 en 1 y devuelve un 1 al nodo. El valor que egresa coincide con el supuesto: el lazo es **consistente** y se sostiene solo. <br>
+
+#### 🟢 Número de inversores PAR
+Como el ejemplo anterior ***"dos inversores"*** el valor que regresa al nodo es el mismo por lo tanto el lazo es estable y hay **MEMORIA**.  
+#### 🔴 Número de inversores IMPAR
+> **💡 Recordatorio: ¿Qué es un oscilador?**
+>
+> Es un circuito que **nunca se estabiliza** en un solo valor (0 o 1), sino que cambia constantemente de estado (de `0` a `1` y de `1` a `0`) generando una señal repetitiva de pulsos.
+<br>
+Con un numero impar de inversores el número regresa invertido, de esta manera el nodo cambia cada que el valor da una vuelta y regresa otra vez, por lo tanto nunca se estabiliza: el ***circuito se convierte en un oscilador***. 
+
+
+
+
+
 
 
 
