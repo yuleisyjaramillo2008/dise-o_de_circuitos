@@ -1,5 +1,5 @@
 <div align="right">
-  <a href="#navegación">
+  <a href="#final">
     <img src="https://img.shields.io/badge/⬇️_IR_AL_FINAL-FF9800?style=for-the-badge" alt="Ir al final">
   </a>
 </div>
@@ -1311,4 +1311,13 @@ Durante el desarrollo y análisis práctico de los circuitos secuenciales, latch
 > Asimismo, se deja constancia de que dichas herramientas fueron empleadas para apoyar en la redacción de los encabezados de los ejercicios propuestos; sin embargo, su resolución completa ha sido realizada íntegramente por mi persona. De igual forma, todo el contenido técnico, las imágenes y los resultados han sido revisados, adaptados y verificados bajo mi propia responsabilidad.
 
 ---
+
+<a name="final"></a>
+## Navegación
+
+<div align="center">
+  <a href="#inicio">
+    <img src="https://img.shields.io/badge/⬆️_VOLVER_AL_INICIO-0969DA?style=for-the-badge" alt="Volver al inicio">
+  </a>
+</div>
 
