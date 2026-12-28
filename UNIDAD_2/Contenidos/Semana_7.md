@@ -1133,7 +1133,7 @@ D = (R1 + R2) / (R1 + 2·R2) × 100 %</code></pre>
 ---
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 10⚡</h3>
   <sub>Práctica del NE555 astable</sub>
 </div>
 
@@ -1235,7 +1235,7 @@ Para trazar el diagrama de un latch con precisión, se deben seguir estos pasos:
 ---
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIO ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIO 11⚡</h3>
   <sub>Problema inverso: deducir las entradas</sub>
 </div>
 
