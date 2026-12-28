@@ -44,7 +44,7 @@ Cuando representamos una señal de reloj obtenemos una escalera cuadrada que sub
 >
 > **LATCH** <br>
 > Mientras esta abierto (EN=1), se mantiene un camino directo entre la entrada y la 'D' y la salida 'Q'. Es decir, que cualquier cambio directo o ruido en 'D' atraviesa el circuito y afecta a la salida. <br>
-> **Flip-Flop** <br>
+> **FLIP-FLOP** <br>
 > Por otro lado, el **Flip-Flop** ignora la entrada D durante casi todo el ciclo del reloj. Solo deja pasar el dato durante el instante exacto del flanco o salto (0 -> 1 o 1 -> 0), captura el dato que había en ese microsegundo y lo congela en 'Q' (salida) hasta la siguiente foto (pase de dato). <br>
 > Gracias a esa captura o disparo instantáneo, si la señal 'D' tiembla o rebota antes o después del clic, o hay ruido en algún componente la salida 'Q' no se altera. 
 
