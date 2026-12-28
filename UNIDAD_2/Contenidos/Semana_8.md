@@ -40,12 +40,16 @@ Cuando representamos una señal de reloj obtenemos una escalera cuadrada que sub
 
 ---
 
-> ![Recordatorio](https://img.shields.io/badge/💡_RECORDATORIO-D4A72C?style=flat-square)
+> ![Recordatorio y aclaración de funcionamiento](https://img.shields.io/badge/💡_RECORDATORIO_Y_ACLARACIÓN_DE_FUNCIONAMIENTO-D4A72C?style=flat-square)
 >
-> **LATCH** <br>
-> Mientras esta abierto (EN=1), se mantiene un camino directo entre la entrada y la 'D' y la salida 'Q'. Es decir, que cualquier cambio directo o ruido en 'D' atraviesa el circuito y afecta a la salida. <br>
-> **FLIP-FLOP** <br>
-> Por otro lado, el **Flip-Flop** ignora la entrada D durante casi todo el ciclo del reloj. Solo deja pasar el dato durante el instante exacto del flanco o salto (0 -> 1 o 1 -> 0), captura el dato que había en ese microsegundo y lo congela en 'Q' (salida) hasta la siguiente foto (pase de dato). <br>
-> Gracias a esa captura o disparo instantáneo, si la señal 'D' tiembla o rebota antes o después del clic, o hay ruido en algún componente la salida 'Q' no se altera. 
+> ![LATCH](https://img.shields.io/badge/LATCH-0969DA?style=flat-square)
+> Mientras esta abierto (`EN=1`), se mantiene un camino directo entre la entrada y la `'D'` y la salida `'Q'`. Es decir, que cualquier cambio directo o ruido en `'D'` atraviesa el circuito y afecta a la salida.
+>
+> ---
+>
+> ![FLIP-FLOP](https://img.shields.io/badge/FLIP--FLOP-E67E22?style=flat-square)
+> Por otro lado, el **Flip-Flop** ignora la entrada `D` durante casi todo el ciclo del reloj. Solo deja pasar el dato durante el instante exacto del flanco o salto (`0 -> 1` o `1 -> 0`), captura el dato que había en ese microsegundo y lo congela en `'Q'` (salida) hasta la siguiente foto (pase de dato).
+>
+> Gracias a esa captura o disparo instantáneo, si la señal `'D'` tiembla o rebota antes o después del clic, o hay ruido en algún componente la salida `'Q'` no se altera.
 
 
