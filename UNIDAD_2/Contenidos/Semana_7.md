@@ -1313,11 +1313,42 @@ Durante el desarrollo y análisis práctico de los circuitos secuenciales, latch
 ---
 
 <a name="final"></a>
+
 ## Navegación
 
 <div align="center">
-  <a href="#inicio">
-    <img src="https://img.shields.io/badge/⬆️_VOLVER_AL_INICIO-0969DA?style=for-the-badge" alt="Volver al inicio">
+  <a href="../Practicas/APE06_Grupo7%20(1).pdf">
+    <img src="https://img.shields.io/badge/📁_VER_PRÁCTICA_APE_06_(PDF)-8E24AA?style=for-the-badge" alt="Ver práctica APE 06 (PDF)">
   </a>
 </div>
 
+<br>
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="./Semana_5.md">
+          <img src="https://img.shields.io/badge/⬅️_SEMANA_5-039BE5?style=for-the-badge" alt="Semana 5">
+        </a>
+      </td>
+      <td align="center">
+        <a href="#inicio">
+          <img src="https://img.shields.io/badge/⬆️_SUBIR_AL_INICIO-43A047?style=for-the-badge" alt="Subir al inicio">
+        </a>
+      </td>
+      <td align="center">
+        <a href="./Semana_8.md">
+          <img src="https://img.shields.io/badge/SEMANA_8_➡️-43A047?style=for-the-badge" alt="Semana 8">
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3" align="center">
+        <a href="../README.md">
+          <img src="https://img.shields.io/badge/💜_ÍNDICE_DE_LA_UNIDAD_2_(README)-6A1B9A?style=for-the-badge" alt="Índice de la Unidad 2 (README)">
+        </a>
+      </td>
+    </tr>
+  </table>
+</div>
