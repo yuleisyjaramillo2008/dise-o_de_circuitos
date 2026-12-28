@@ -65,7 +65,7 @@
 | **a)** | Comparador de dos números de 2 bits | ❌ No | Solo evalúa los dos números presentes en ese instante. | 🔵 **Combinacional** |
 | **b)** | Semáforo peatonal con botón de solicitud | ✅ Sí | La luz de solicitud sigue encendida aunque ya se haya soltado el botón. | 🟠 **Secuencial** |
 | **c)** | Decodificador BCD a 7 segmentos | ❌ No | Cada código binario siempre dibuja exactamente el mismo número. | 🔵 **Combinacional** |
-| **d)** | Cerradura con clave `3 - 7 - 1` en orden | ✅ Sí | Importa el orden; debe recordar qué teclas ya fueron presionadas. | 🟠 **Secuencial** |
+| **d)** | Cerradura con clave `3 - 7 - 1` en orden | ✅ Sí | Importa la orden; debe recordar qué teclas ya fueron presionadas. | 🟠 **Secuencial** |
 | **e)** | Interruptor de escalera que alterna la luz | ✅ Sí | Un mismo botón a veces enciende y a veces apaga según el estado previo. | 🟠 **Secuencial** |
 
 </div>
@@ -78,7 +78,7 @@
 
 <div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
   <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
-  Se observó un sistema de una entrada <code>X</code> y una salida <code>Y</code> durante seis instantes: <code>X = 0, 1, 1, 0, 1, 1</code> e <code>Y = 0, 0, 1, 1, 1, 0</code>. <strong>Determine si el sistema puede ser combinacional.</strong>
+  Se observó un sistema de una entrada <code>X</code> y una salida <code>Y</code> durante seis instantes: <code>X = 0, 1, 1, 0, 1, 1</code> e <code>Y = 0, 0, 1, 1, 1, 0</code>. <strong>Determinar si el sistema puede ser combinacional.</strong>
 </div>
 
 <div align="center">
@@ -1097,7 +1097,7 @@ El circuito usa un condensador y dos resistencias. Dentro del integrado hay dos 
 
 > [!TIP]
 > **🏃 Analogía**<br>
-> Piensa en un tanque que se llena lento por una llave (R1 + R2) y se vacía por otra (R2). Cuando se llena hasta cierta marca, se abre el desagüe; cuando baja hasta la marca inferior, se vuelve a cerrar. Ese sube-y-baja repetido es el reloj.
+> Se puede comparar con un tanque que se llena lento por una llave (R1 + R2) y se vacía por otra (R2). Cuando se llena hasta cierta marca, se abre el desagüe; cuando baja hasta la marca inferior, se vuelve a cerrar. Ese sube-y-baja repetido es el reloj.
 
 ---
 
@@ -1217,7 +1217,7 @@ D = (R1 + R2) / (R1 + 2·R2) × 100 %</code></pre>
 
 ### 🪜 Procedimiento
 
-Para trazar el diagrama de un latch sin equivocarte, sigue siempre estos pasos:
+Para trazar el diagrama de un latch con precisión, se deben seguir estos pasos:
 
 | Paso | Qué hacer |
 | :---: | :--- |
