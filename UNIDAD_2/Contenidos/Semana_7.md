@@ -1066,3 +1066,212 @@ Un latch real no es instantáneo ni ideal. Tres tiempos describen su comportamie
 <div align="center">
   <sub>✦ • ✦ • ✦</sub>
 </div>
+
+## ⏲️ Temporizador NE555 en modo astable
+
+<div align="center">
+  <img src="../Imagenes/NE555_real.jpg" alt="Circuito integrado NE555 real" width="400">
+  <p><em>Figura 1: Temporizador NE555.</em></p>
+</div>
+
+> [!NOTE]
+> **📘 Definición**<br>
+> Los circuitos secuenciales necesitan una señal de reloj. Una forma sencilla de generarla es el **NE555 en modo astable**. *Astable* significa que **no tiene ningún estado estable**: su salida alterna sola entre 0 y 1, sin que nadie la toque.
+
+---
+
+### ⚙️ ¿Cómo funciona?
+
+El circuito usa un condensador y dos resistencias. Dentro del integrado hay dos comparadores que vigilan la tensión del condensador: uno detecta **1/3** y el otro **2/3** de la alimentación (V<sub>cc</sub>).
+
+| Fase | Qué pasa | Salida (pin 3) |
+| :---: | :--- | :---: |
+| **Carga** | El condensador se carga por R1 y R2 hasta llegar a 2/3 de V<sub>cc</sub> | `1` |
+| **Descarga** | Al llegar a 2/3, el chip descarga el condensador por R2 hasta bajar a 1/3 de V<sub>cc</sub> | `0` |
+| **Repetición** | Al llegar a 1/3, vuelve a empezar la carga | `1` |
+
+<div align="center">
+  <img src="../Imagenes/Grafica_NE555_astable.png" alt="Tensión del condensador y salida del 555" width="600">
+  <p><em>Figura 2: Tensión del condensador (arriba) y salida del 555 (abajo).</em></p>
+</div>
+
+> [!TIP]
+> **🏃 Analogía**<br>
+> Piensa en un tanque que se llena lento por una llave (R1 + R2) y se vacía por otra (R2). Cuando se llena hasta cierta marca, se abre el desagüe; cuando baja hasta la marca inferior, se vuelve a cerrar. Ese sube-y-baja repetido es el reloj.
+
+---
+
+### 🧮 Fórmulas
+
+<div align="center">
+<pre><code>t<sub>H</sub> = 0,693 · (R1 + R2) · C
+t<sub>L</sub> = 0,693 · R2 · C
+T = t<sub>H</sub> + t<sub>L</sub>        f = 1 / T = 1,44 / [(R1 + 2·R2) · C]
+D = (R1 + R2) / (R1 + 2·R2) × 100 %</code></pre>
+</div>
+
+- El factor **0,693** es ln 2: el tiempo que tarda un condensador RC en ir entre 1/3 y 2/3 de V<sub>cc</sub>.
+- El ciclo de trabajo **siempre es mayor que 50 %**, porque la carga pasa por más resistencia que la descarga.
+
+---
+
+### 🔌 Conexiones del NE555
+
+| Pin | Nombre | Conexión en el astable |
+| :---: | :--- | :--- |
+| 1 | GND | Tierra |
+| 2 | TRIG | Unido al pin 6 |
+| 3 | OUT | **Salida de reloj** |
+| 4 | RESET | A +5 V (si queda al aire puede reiniciarse solo) |
+| 5 | CTRL | Condensador de 10 nF a tierra (reduce el ruido) |
+| 6 | THR | Unido al pin 2 y al punto entre R2 y C |
+| 7 | DIS | Punto entre R1 y R2 |
+| 8 | VCC | +5 V |
+
+**Montaje:** R1 va de +5 V al pin 7; R2 va del pin 7 al nodo de los pines 2 y 6; el condensador C va de ese nodo a tierra.
+
+---
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <sub>Práctica del NE555 astable</sub>
+</div>
+
+### Ejercicio 10.1: Calcular un astable
+
+> [!IMPORTANT]
+> **📋 Enunciado**<br>
+> Un NE555 tiene **R1 = 2,2 kΩ**, **R2 = 22 kΩ** y **C = 470 nF**. Calcule t<sub>H</sub>, t<sub>L</sub>, T, f y D.
+
+**Proceso:**
+
+| Magnitud | Cálculo | Resultado |
+| :---: | :--- | :---: |
+| t<sub>H</sub> | 0,693 · (2,2 k + 22 k) · 470 n | **7,88 ms** |
+| t<sub>L</sub> | 0,693 · 22 k · 470 n | **7,17 ms** |
+| T | 7,88 + 7,17 | **15,05 ms** |
+| f | 1 / 15,05 ms | **66,5 Hz** |
+| D | 24,2 / 46,2 × 100 | **52,4 %** |
+
+<div align="center">
+  <img src="../Imagenes/Sim_NE555_Ejercicio_10_1.png" alt="Simulación del NE555 del ejercicio 10.1" width="600">
+  <p><em>Figura 3: Simulación del NE555 con R1 = 2,2 kΩ, R2 = 22 kΩ y C = 470 nF.</em></p>
+</div>
+
+> [!TIP]
+> **✅ Respuesta**<br>
+> t<sub>H</sub> ≈ 7,88 ms, t<sub>L</sub> ≈ 7,17 ms, T ≈ 15,05 ms, **f ≈ 66,5 Hz** y D ≈ 52,4 %.
+
+---
+
+### Ejercicio 10.2: Diseñar un reloj de 1 kHz
+
+> [!IMPORTANT]
+> **📋 Enunciado**<br>
+> Se desea un reloj de unos **1 kHz** con **C = 100 nF** y **R1 = 1 kΩ**. Obtenga R2, elija un valor comercial y calcule la frecuencia real.
+
+**Proceso:**
+
+1. R1 + 2·R2 = 1,44 / (f · C) = 1,44 / (1000 · 100 nF) = **14,4 kΩ**.
+2. R2 = (14,4 k − 1 k) / 2 = **6,7 kΩ**.
+3. Valor comercial más cercano: **6,8 kΩ**.
+4. f real = 1,44 / [(1 k + 13,6 k) · 100 n] = **986 Hz**.
+
+> [!TIP]
+> **✅ Respuesta**<br>
+> R2 = 6,8 kΩ (comercial). La frecuencia real es **≈ 986 Hz**.
+
+---
+
+### Ejercicio 10.3: Elegir el condensador
+
+> [!IMPORTANT]
+> **📋 Enunciado**<br>
+> Con **R1 = 1 kΩ** y **R2 = 47 kΩ** se quiere una frecuencia de unos **5 Hz**. Halle C, elija un valor comercial y calcule la frecuencia que se obtiene.
+
+**Proceso:**
+
+1. C = 1,44 / [(R1 + 2·R2) · f] = 1,44 / (95 000 · 5) = **3,03 µF**.
+2. Valor comercial: **3,3 µF**.
+3. f real = 1,44 / (95 000 · 3,3 µF) = **4,59 Hz**.
+
+> [!TIP]
+> **✅ Respuesta**<br>
+> Con C = 3,3 µF resulta **f ≈ 4,59 Hz**. Con 2,7 µF daría 5,6 Hz; la elección depende de la tolerancia que se acepte.
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
+---
+
+## 📈 Método para trazar diagramas de tiempo
+
+> [!NOTE]
+> **📘 Definición**<br>
+> Un **diagrama de tiempo** muestra cómo cambian varias señales a lo largo del tiempo. Es la herramienta principal para analizar circuitos secuenciales.
+
+### 🪜 Procedimiento
+
+Para trazar el diagrama de un latch sin equivocarte, sigue siempre estos pasos:
+
+| Paso | Qué hacer |
+| :---: | :--- |
+| **1** | Dividir el eje en **intervalos**: un trazo vertical cada vez que cambie cualquier entrada. |
+| **2** | En cada intervalo, **anotar la combinación** de entradas. |
+| **3** | Buscarla en la tabla del latch y decidir si es **set, reset, memoria o prohibido**. |
+| **4** | Si es memoria, **repetir** el valor del intervalo anterior. Si no hay intervalo anterior, la salida es desconocida (`?`). |
+| **5** | Dibujar **Q** y luego **Q'** como su complemento (salvo en el estado prohibido). |
+| **6** | **Marcar** el estado prohibido y el intervalo posterior si hay una carrera. |
+
+> [!WARNING]
+> **⚠️ Error frecuente**<br>
+> Olvidar que la memoria **no es "0"**. Cuando S = R = 0, la salida **conserva el valor anterior**, que puede ser 0 o 1.
+
+---
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIO ⚡</h3>
+  <sub>Problema inverso: deducir las entradas</sub>
+</div>
+
+### Ejercicio 11.1
+
+> [!IMPORTANT]
+> **📋 Enunciado**<br>
+> Un latch SR con compuertas NOR muestra **Q = 0, 0, 1, 1, 1, 0, 0, 1** en 8 intervalos. Proponga una secuencia de **S** y **R** que produzca esa salida.
+
+**Proceso:**
+
+- Para que Q valga **0** se necesita *reset* o *memoria* con Q anterior en 0.
+- Para que Q valga **1** se necesita *set* o *memoria* con Q anterior en 1.
+
+| Intervalo | Q deseada | Decisión | S | R |
+| :---: | :---: | :--- | :---: | :---: |
+| 1 | 0 | No hay valor previo: se fuerza con reset | 0 | 1 |
+| 2 | 0 | Sigue en 0: memoria | 0 | 0 |
+| 3 | 1 | Sube: set | 1 | 0 |
+| 4 | 1 | Sigue en 1: memoria | 0 | 0 |
+| 5 | 1 | Sigue en 1: memoria | 0 | 0 |
+| 6 | 0 | Baja: reset | 0 | 1 |
+| 7 | 0 | Sigue en 0: memoria | 0 | 0 |
+| 8 | 1 | Sube: set | 1 | 0 |
+
+<div align="center">
+  <img src="../Imagenes/Diagrama_Tiempos_Ejercicio_11.png" alt="Diagrama de tiempos del ejercicio 11.1" width="650">
+  <p><em>Figura 4: Solución del ejercicio 11.1.</em></p>
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Sim_Latch_NOR_Ejercicio_11.png" alt="Simulación del ejercicio 11.1" width="550">
+  <p><em>Figura 5: Simulación en Logisim del ejercicio 11.1.</em></p>
+</div>
+
+> [!TIP]
+> **✅ Respuesta**<br>
+> **S = 0, 0, 1, 0, 0, 0, 0, 1** y **R = 1, 0, 0, 0, 0, 1, 0, 0**.<br>
+> La solución **no es única**: cuando Q se mantiene en 0 puede usarse (S,R) = (0,0) o (0,1); cuando se mantiene en 1, (0,0) o (1,0).
