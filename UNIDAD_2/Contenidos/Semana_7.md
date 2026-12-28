@@ -1293,3 +1293,22 @@ Para trazar el diagrama de un latch con precisión, se deben seguir estos pasos:
 
 ---
 
+## ❓ Dudas Existentes
+
+Durante el desarrollo y análisis práctico de los circuitos secuenciales, latches y el temporizador NE555 de esta semana, quedaron planteadas las siguientes inquietudes puntuales:
+
+- **Estado prohibido en físico:** En un latch real (`74LS00` o `74LS02`), al soltar ambas entradas a la vez, ¿siempre gana la misma compuerta por su retardo interno o el resultado cambia al azar?
+- **Valor inicial al encender:** Cuando se energiza un latch por primera vez sin pulsar nada, ¿qué valor toma `Q` (`0` o `1`) antes de aplicar un *set* o *reset*?
+- **Frecuencia real del NE555:** Al armar el astable en protoboard, ¿qué tanto varía la frecuencia medida respecto a la fórmula teórica por la tolerancia de los condensadores?
+- **Pin `RESET` del NE555:** ¿Basta con conectar el pin 4 directamente a `+5 V` o conviene usar una resistencia para evitar ruido?
+
+---
+
+**🤖 Declaración de uso de Inteligencia Artificial**
+>
+> Por medio de la presente declaro que, para la elaboración de la guía correspondiente a la **Semana 7**, se han utilizado las herramientas de inteligencia artificial **Gemini** (inteligencia artificial generativa, modelo de lenguaje multimodal de Google, versión **Gemini 2.5 Pro**) y **Claude** (inteligencia artificial generativa, modelo de lenguaje de Anthropic, versión **Claude 3.7 Sonnet**) como apoyo en la investigación, redacción, estructuración y creación del código Markdown y HTML del documento, así como para la generación de algunas de las imágenes ilustrativas presentadas en el cuaderno.
+>
+> Asimismo, se deja constancia de que dichas herramientas fueron empleadas para apoyar en la redacción de los encabezados de los ejercicios propuestos; sin embargo, su resolución completa ha sido realizada íntegramente por mi persona. De igual forma, todo el contenido técnico, las imágenes y los resultados han sido revisados, adaptados y verificados bajo mi propia responsabilidad.
+
+---
+
