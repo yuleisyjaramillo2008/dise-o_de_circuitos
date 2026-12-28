@@ -98,12 +98,11 @@ El **flip-flop JK** es el más versátil porque **elimina el estado prohibido** 
 </div>
 
 <div align="center">
-  <img src="../Imagenes/Flip-flop_JK_tiempos.png" alt="Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida" width="620">
+  <img src="../Imagenes/Flip-flop%20JK.jpeg" alt="Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida" width="620">
   <p><em>Figura: Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida.</em></p>
 </div>
 
 ---
-
 
 
 
