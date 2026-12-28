@@ -82,5 +82,28 @@ En el flanco activo del reloj, copia el valor que tenga la entrada `D` y lo mant
 
 ---
 
+## 3. Flip-Flop JK disparado por flanco
+
+El **flip-flop JK** es el más versátil porque **elimina el estado prohibido** del SR. Cuando $J = K = 1$, en lugar de dar un error, **invierte la salida** (modo *toggle* o conmutación). Su ecuación característica es $Q^+ = J \cdot Q' + K' \cdot Q$.
+
+<div align="center">
+
+| J | K | $Q^+$ | Acción (en el flanco activo) |
+| :---: | :---: | :---: | :--- |
+| 0 | 0 | Q | **Memoria:** conserva el valor actual |
+| 0 | 1 | 0 | **Reset:** pone la salida en 0 |
+| 1 | 0 | 1 | **Set:** pone la salida en 1 |
+| 1 | 1 | Q' | **Toggle (conmutación):** invierte el estado |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Flip-flop_JK_tiempos.png" alt="Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida" width="620">
+  <p><em>Figura: Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida.</em></p>
+</div>
+
+---
+
+
 
 
