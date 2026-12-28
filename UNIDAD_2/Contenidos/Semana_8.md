@@ -52,4 +52,26 @@ Cuando representamos una señal de reloj obtenemos una escalera cuadrada que sub
 >
 > Gracias a esa captura o disparo instantáneo, si la señal `'D'` tiembla o rebota antes o después del clic, o hay ruido en algún componente la salida `'Q'` no se altera.
 
+#### Símbolos Esquemáticos
+
+Se puede representar el **latch** y **flip-flop** en diagramas esquemáticos.
+
+<div align="center">
+
+| Característica | 🔵 Latch D | 🟠 Flip-Flop D (↑) | 🟣 Flip-Flop D (↓) |
+| :--- | :---: | :---: | :---: |
+| **Símbolo** | <img src="../Imagenes/sin_triangulo.jpg" alt="Latch D por nivel (sin triángulo)" width="170"> | <img src="../Imagenes/con_triangulo.jpg" alt="Flip-Flop D flanco de subida" width="170"> | <img src="../Imagenes/con_triangulo_circulo.jpg" alt="Flip-Flop D flanco de bajada" width="170"> |
+| **Entrada de control** | `EN` *(habilitación)* | `CLK` *(reloj)* | `CLK` *(reloj)* |
+| **¿Qué lleva en el símbolo?** | Sin triángulo | Triángulo (`>`) | Bolita (`○`) + triángulo (`>`) |
+| **Tipo de disparo** | Por nivel alto (`1`) | Flanco de subida (`0 → 1`) | Flanco de bajada (`1 → 0`) |
+| **Nombre del borde** | — | Borde positivo | Borde negativo |
+| **Comportamiento** | Es transparente mientras la señal se mantenga en nivel alto (`1`). | Reacciona únicamente en el instante exacto en que el reloj sube de `0 → 1`. | Captura el dato únicamente en el instante exacto en que el reloj baja de `1 → 0`. |
+
+</div>
+
+---
+
+
+
+
 
