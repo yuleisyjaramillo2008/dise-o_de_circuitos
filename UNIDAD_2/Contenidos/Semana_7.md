@@ -341,7 +341,7 @@ La clave para entender este circuito es recordar la regla de oro de la compuerta
   <div align="center" style="font-size: 1.15em; margin: 8px 0;">
     <strong><code>Q<sup>+</sup> = S + R' · Q</code></strong>
   </div>
-  <strong>Traducción simple:</strong> El nuevo valor (<code>Q<sup>+</sup></code>) será <code>1</code> si hay una orden de <strong>Set</strong> (<code>S = 1</code>), <em>o</em> si el circuito ya guardaba un <code>1</code> (<code>Q = 1</code>) y nadie pidió <strong>Reset</strong> (<code>R' = 1</code>).
+  <strong>Descripción:</strong> El nuevo valor (<code>Q<sup>+</sup></code>) será <code>1</code> si hay una orden de <strong>Set</strong> (<code>S = 1</code>), <em>o</em> si el circuito ya guardaba un <code>1</code> (<code>Q = 1</code>) y nadie pidió <strong>Reset</strong> (<code>R' = 1</code>).
 </div>
 
 > [!WARNING]
