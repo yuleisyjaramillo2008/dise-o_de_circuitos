@@ -1275,3 +1275,21 @@ Para trazar el diagrama de un latch con precisión, se deben seguir estos pasos:
 > **✅ Respuesta**<br>
 > **S = 0, 0, 1, 0, 0, 0, 0, 1** y **R = 1, 0, 0, 0, 0, 1, 0, 0**.<br>
 > La solución **no es única**: cuando Q se mantiene en 0 puede usarse (S,R) = (0,0) o (0,1); cuando se mantiene en 1, (0,0) o (1,0).
+
+## 📋 Resumen de la semana
+
+| Tema | Idea clave | Fórmula o regla |
+| :--- | :--- | :--- |
+| Combinacional / secuencial | La secuencial recuerda mediante realimentación | Y = f(X) frente a Y = f(X, estado) |
+| Lazo de inversores | Par: memoria. Impar: oscilador | T = 2·N·t<sub>pd</sub> |
+| NOR / NAND | Valor dominante fuerza la salida; reposo invierte | NOR domina con 1; NAND domina con 0 |
+| Latch SR (NOR) | Entradas activas en 1 | Q<sup>+</sup> = S + R'·Q, S·R = 0 |
+| Latch S'R' (NAND) | Entradas activas en 0; reposo S' = R' = 1 | Prohibido con S' = R' = 0 |
+| Estado prohibido | Q y Q' dejan de ser complementarias; al soltar a la vez hay carrera | Evitar con lógica de prioridad |
+| Latch D | Transparente con EN = 1, retiene con EN = 0 | Q<sup>+</sup> = EN·D + EN'·Q |
+| Reloj | Señal periódica con flancos | f = 1/T, D = t<sub>H</sub>/T × 100 % |
+| Tiempos | t<sub>su</sub> y t<sub>h</sub> definen la ventana segura | Violarlos causa metaestabilidad |
+| NE555 astable | Condensador entre 1/3 y 2/3 de V<sub>cc</sub> | f = 1,44 / [(R1 + 2R2)·C] |
+
+---
+
