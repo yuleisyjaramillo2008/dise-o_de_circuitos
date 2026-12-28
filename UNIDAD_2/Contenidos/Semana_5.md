@@ -1478,8 +1478,6 @@ Se pide:
 
 ---
 
----
-
 ## ❓ Dudas Existentes
 
 Durante el desarrollo y análisis práctico de los bloques combinacionales MSI de esta semana, quedaron planteadas las siguientes inquietudes puntuales para profundizar en futuras prácticas:
