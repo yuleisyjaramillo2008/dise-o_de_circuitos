@@ -566,3 +566,503 @@ El problema aparece al abandonar ese estado. Si S y R pasan a 0 **exactamente al
   <sub>✦ • ✦ • ✦</sub>
 </div>
 
+---
+
+## 🔁 Latch S'R' con compuertas NAND
+
+### 🪞 La versión dual
+
+Si el lazo se arma con **NAND** en lugar de NOR, el circuito hace lo mismo pero "al revés": las entradas son **activas en bajo**. El reposo es `S' = R' = 1` (cada NAND actúa como inversor) y un **`0`** es el valor dominante que fuerza la salida de esa compuerta a `1`.
+
+<div align="center">
+  <img src="../Imagenes/NAND_latch.png" alt="Latch S'R' con dos compuertas NAND" width="320">
+  <p><em>Figura: Latch S'R' construido con dos compuertas NAND conectadas en cruz.</em></p>
+</div>
+
+<div align="center">
+
+| `S'` | `R'` | Salida siguiente (`Q`) | Acción |
+| :---: | :---: | :---: | :---: |
+| `1` | `1` | **`Q`** *(sin cambio)* | 🟣 **Memoria** |
+| `0` | `1` | **`1`** | 🟢 **Set** |
+| `1` | `0` | **`0`** | 🔴 **Reset** |
+| `0` | `0` | **`Q = Q' = 1`** | ⚠️ **Prohibido** |
+
+</div>
+
+> [!NOTE]
+> **El apóstrofo importa**
+>
+> En `S'` y `R'` recuerda que la orden se da con un `0`. Si los botones entregan `1` al pulsarse, hay que **invertirlos** antes del latch.
+
+---
+
+### 🧽 Aplicación: eliminar rebotes
+
+Un interruptor mecánico, al cerrarse, **rebota**: el contacto toca y se separa varias veces en pocos milisegundos y genera pulsos falsos. Si un interruptor de dos posiciones se conecta a `S'` y `R'`, el **primer contacto** ya fija el estado. Los rebotes siguientes dejan `S' = R' = 1` (memoria) o repiten la misma orden, así que `Q` cambia **una sola vez**.
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 6 ⚡</h3>
+  <sub>Práctica de Latch S'R' con compuertas NAND</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 6.1 · Pulsador sin rebotes
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un interruptor de dos posiciones lleva <code>S'</code> a tierra en una posición y <code>R'</code> en la otra. Se pasa de la posición <code>R'</code> a la posición <code>S'</code> y el contacto <strong>rebota dos veces</strong>. Determine <code>Q</code>.
+</div>
+
+<div align="center">
+
+| Intervalo | Qué pasa con el contacto | `S'` | `R'` | `Q` | Acción |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| **1** | Posición inicial (`R'` a tierra) | `1` | `0` | **`0`** | 🔴 Reset |
+| **2** | En el aire | `1` | `1` | **`0`** | 🟣 Memoria |
+| **3** | Primer contacto con `S'` | `0` | `1` | **`1`** | 🟢 Set |
+| **4** | Primer rebote | `1` | `1` | **`1`** | 🟣 Memoria |
+| **5** | Segundo contacto | `0` | `1` | **`1`** | 🟢 Set |
+| **6** | Segundo rebote | `1` | `1` | **`1`** | 🟣 Memoria |
+| **7** | Contacto definitivo | `0` | `1` | **`1`** | 🟢 Set |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Ejercicio_6.1.png" alt="Diagrama de tiempos del ejercicio 6.1" width="520">
+  <p><em>Figura: Diagrama de tiempos — Solución del ejercicio 6.1.</em></p>
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>Q</code> pasa de <code>0</code> a <code>1</code> <strong>una sola vez</strong>, a pesar de tres contactos y dos rebotes.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 6.2 · Control de una bomba de agua
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un tanque tiene dos sensores que entregan <code>0</code> cuando se activan: el de <strong>nivel bajo</strong> va a <code>S'</code> y el de <strong>nivel alto</strong> a <code>R'</code>. La bomba se conecta a <code>Q</code>. Determine el estado de la bomba y explique por qué el latch evita que se encienda y apague continuamente.
+</div>
+
+<div align="center">
+
+| Intervalo | `S'` | `R'` | `Q` *(bomba)* | `Q'` | Acción |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `0` | `1` | **`1`** | `0` | 🟢 Nivel bajo: enciende |
+| **2** | `1` | `1` | **`1`** | `0` | 🟣 Nivel intermedio: memoria |
+| **3** | `1` | `1` | **`1`** | `0` | 🟣 Nivel intermedio: memoria |
+| **4** | `1` | `0` | **`0`** | `1` | 🔴 Nivel alto: apaga |
+| **5** | `1` | `1` | **`0`** | `1` | 🟣 Memoria *(apagada)* |
+| **6** | `1` | `1` | **`0`** | `1` | 🟣 Memoria *(apagada)* |
+| **7** | `0` | `1` | **`1`** | `0` | 🟢 Nivel bajo: enciende |
+| **8** | `1` | `1` | **`1`** | `0` | 🟣 Memoria *(encendida)* |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Ejercicio_6.2.png" alt="Diagrama de tiempos del ejercicio 6.2" width="520">
+  <p><em>Figura: Diagrama de tiempos — Solución del ejercicio 6.2.</em></p>
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> Bomba: <code>1, 1, 1, 0, 0, 0, 1, 1</code>. El latch recuerda la última orden, así que la bomba solo cambia en los <strong>extremos de nivel</strong> (histéresis) y no oscila en los niveles intermedios.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 6.3 · Botones activos en alto con un solo 74LS00
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Se dispone de dos botones que entregan <code>1</code> al pulsarse y de un solo <strong>74LS00</strong>. ¿Cómo se arma el latch y cuántas compuertas se usan?
+</div>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">🔎 Análisis rápido:</strong><br>
+  El latch NAND necesita entradas <strong>activas en bajo</strong>, así que cada botón debe invertirse antes de entrar.
+</div>
+
+<div align="center">
+
+| Parte | Conexión | Compuertas NAND |
+| :--- | :--- | :---: |
+| **Latch** | Dos NAND en cruz | 2 |
+| **Inversor de set** | Botón de set → NAND con entradas unidas → `S'` | 1 |
+| **Inversor de reset** | Botón de reset → NAND con entradas unidas → `R'` | 1 |
+| **Total** | Un solo circuito integrado 74LS00 | **4** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> Se usan las <strong>4 compuertas</strong> del 74LS00: 2 para el latch y 2 como inversores.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
+---
+
+## 📥 Latch D
+
+### 🤔 El problema del latch SR
+
+El latch SR tiene **dos entradas que pueden contradecirse**. El latch D lo resuelve con una sola entrada de dato **`D`** y una entrada de habilitación **`EN`**. Antes del latch S'R' se ponen dos NAND de control:
+
+* Con **`EN = 1`** producen `S' = D'` y `R' = D`, que nunca son `0` a la vez.
+* Con **`EN = 0`** producen `S' = R' = 1` y el latch **retiene**.
+
+<div align="center">
+  <img src="../Imagenes/latch_D.png" alt="Latch D con cuatro compuertas NAND" width="480">
+  <p><em>Figura: Latch D con 4 NAND (un 74LS00).</em></p>
+</div>
+
+<div align="center">
+
+| `EN` | `D` | `Q` siguiente | Comportamiento |
+| :---: | :---: | :---: | :---: |
+| `0` | `X` | **`Q`** | 🟣 Retiene |
+| `1` | `0` | **`0`** | 🔵 Transparente: copia `D` |
+| `1` | `1` | **`1`** | 🔵 Transparente: copia `D` |
+
+</div>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">🧮 Ecuación característica:</strong><br>
+  <div align="center" style="font-size: 1.15em; margin: 8px 0;">
+    <strong><code>Q<sup>+</sup> = EN · D + EN' · Q</code></strong>
+  </div>
+  <strong>Traducción simple:</strong> mientras <code>EN = 1</code> el latch es <strong>transparente</strong> (cualquier cambio de <code>D</code> llega a <code>Q</code> casi de inmediato). Al bajar <code>EN</code>, el último valor de <code>D</code> queda guardado.
+</div>
+
+> [!WARNING]
+> **💡 Analogía:**
+>
+> Es una cámara que graba en directo mientras la luz roja está encendida (`EN = 1`) y que, al apagarla, deja en pantalla el último fotograma (retiene).
+
+---
+
+### 🧱 Expansión: registro de varios bits
+
+Con **`n` latches D** que comparten la misma señal `EN` se forma un **registro de `n` bits**. En la práctica se usan circuitos integrados que ya traen varios: el **74LS75** incluye 4 latches y el **74LS373** incluye 8.
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 7 ⚡</h3>
+  <sub>Práctica de Latch D</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 7.1 · Captura de una lectura de sensor
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un latch D recibe <code>EN</code> y <code>D</code> durante 12 intervalos y su salida inicial es <code>Q = 1</code>. Determine <code>Q</code> en cada intervalo e indique en cuáles es transparente.
+</div>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">🔎 Análisis rápido:</strong><br>
+  Con <code>EN = 0</code> la salida no cambia; con <code>EN = 1</code> copia <code>D</code>.
+</div>
+
+<div align="center">
+
+| Intervalo | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`EN`** | `0` | `1` | `1` | `0` | `1` | `0` | `0` | `1` | `1` | `0` | `1` | `0` |
+| **`D`** | `0` | `0` | `1` | `1` | `1` | `0` | `1` | `0` | `1` | `1` | `0` | `0` |
+| **`Q`** | `1` | `0` | `1` | `1` | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `0` |
+
+</div>
+
+<div align="center">
+  <img src="../Imagenes/Ejercicio_7.1.png" alt="Diagrama de tiempos del ejercicio 7.1" width="520">
+  <p><em>Figura: Diagrama de tiempos — Solución del ejercicio 7.1.</em></p>
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>Q = 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0</code>. Es <strong>transparente</strong> en los intervalos <strong>2, 3, 5, 8, 9 y 11</strong>.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 7.2 · Verificar la ecuación del latch D
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Compruebe que <strong><code>Q<sup>+</sup> = EN · D + EN' · Q</code></strong> equivale a la tabla del latch D.
+</div>
+
+<div align="center">
+
+| `EN` | `D` | `Q` *(actual)* | Evaluación: `EN · D + EN' · Q` | `Q⁺` | Observación |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| `0` | `0` | `0` | `0 · 0 + 1 · 0 = 0` | **`0`** | 🟣 Retiene |
+| `0` | `0` | `1` | `0 · 0 + 1 · 1 = 1` | **`1`** | 🟣 Retiene |
+| `0` | `1` | `0` | `0 · 1 + 1 · 0 = 0` | **`0`** | 🟣 Retiene |
+| `0` | `1` | `1` | `0 · 1 + 1 · 1 = 1` | **`1`** | 🟣 Retiene |
+| `1` | `0` | `0` | `1 · 0 + 0 · 0 = 0` | **`0`** | 🔵 Copia `D` |
+| `1` | `0` | `1` | `1 · 0 + 0 · 1 = 0` | **`0`** | 🔵 Copia `D` |
+| `1` | `1` | `0` | `1 · 1 + 0 · 0 = 1` | **`1`** | 🔵 Copia `D` |
+| `1` | `1` | `1` | `1 · 1 + 0 · 1 = 1` | **`1`** | 🔵 Copia `D` |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> La ecuación <strong>copia <code>D</code></strong> cuando <code>EN = 1</code> y <strong>conserva <code>Q</code></strong> cuando <code>EN = 0</code>, igual que la tabla en las 8 combinaciones.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 7.3 · Dimensionar un registro de 8 bits
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Se necesita guardar un byte con latches D. Calcule cuántas compuertas NAND y cuántos circuitos integrados harían falta con: <strong>a)</strong> compuertas 74LS00; <strong>b)</strong> 74LS75; <strong>c)</strong> 74LS373.
+</div>
+
+<div align="center">
+
+| Inciso | Circuito integrado | Cálculo | Cantidad |
+| :---: | :---: | :--- | :---: |
+| **a)** | **74LS00** *(4 NAND)* | 8 bits × 4 NAND = 32 NAND; 32 / 4 = 8 | **8 integrados** |
+| **b)** | **74LS75** *(4 latches)* | 8 / 4 = 2 | **2 integrados** |
+| **c)** | **74LS373** *(8 latches)* | 8 / 8 = 1 | **1 integrado** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <strong>a)</strong> 32 NAND y 8 integrados; &nbsp; <strong>b)</strong> 2 integrados; &nbsp; <strong>c)</strong> 1 integrado.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
+---
+
+## ⏰ La señal de reloj
+
+### 📏 Qué es y cómo se mide
+
+El **reloj** es una señal digital periódica que pasa de `0` a `1` y de `1` a `0` de forma regular. En los circuitos secuenciales sincrónicos marca **el instante en que se permite cambiar el estado**.
+
+<div align="center">
+  <img src="../Imagenes/senal_reloj.png" alt="Magnitudes de una señal de reloj" width="520">
+  <p><em>Figura: Magnitudes de una señal de reloj.</em></p>
+</div>
+
+<div align="center">
+
+| Magnitud | Símbolo | Definición | Fórmula |
+| :--- | :---: | :--- | :---: |
+| **Período** | `T` | Duración de un ciclo completo | `T = tH + tL` |
+| **Frecuencia** | `f` | Ciclos por segundo (hertz) | `f = 1 / T` |
+| **Ciclo de trabajo** | `D` | Porcentaje del período que está en alto | `D = tH / T × 100 %` |
+| **Flancos** | — | Instantes de cambio: de subida (`0→1`) y de bajada (`1→0`) | — |
+
+</div>
+
+> [!NOTE]
+> **Dato clave**
+>
+> Un ciclo de trabajo del 50 % se llama **onda cuadrada**. Los *flip-flops* de la semana siguiente reaccionan a un **flanco** concreto del reloj, por eso hay que identificarlos bien. Ojo: aquí `D` es el ciclo de trabajo, no la entrada del latch D.
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 8 ⚡</h3>
+  <sub>Práctica de señal de reloj</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 8.1 · De los tiempos a la frecuencia
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Una señal permanece <strong>0,8 ms en alto</strong> y <strong>1,2 ms en bajo</strong>. Calcule <code>T</code>, <code>f</code> y <code>D</code>.
+</div>
+
+<div align="center">
+
+| Dato | Cálculo | Valor |
+| :--- | :--- | :---: |
+| **Período (`T`)** | `0,8 + 1,2` | **2 ms** |
+| **Frecuencia (`f`)** | `1 / 2 ms` | **500 Hz** |
+| **Ciclo de trabajo (`D`)** | `0,8 / 2,0 × 100` | **40 %** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>T = 2 ms</code>, <code>f = 500 Hz</code>, <code>D = 40 %</code>.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 8.2 · De la frecuencia a los tiempos
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un reloj de <strong>50 kHz</strong> tiene un ciclo de trabajo del <strong>25 %</strong>. Calcule <code>T</code>, <code>t<sub>H</sub></code> y <code>t<sub>L</sub></code>.
+</div>
+
+<div align="center">
+
+| Dato | Cálculo | Valor |
+| :--- | :--- | :---: |
+| **Período (`T`)** | `1 / 50 000 Hz` | **20 µs** |
+| **Tiempo en alto (`tH`)** | `0,25 × 20 µs` | **5 µs** |
+| **Tiempo en bajo (`tL`)** | `20 µs − 5 µs` | **15 µs** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>T = 20 µs</code>, <code>t<sub>H</sub> = 5 µs</code>, <code>t<sub>L</sub> = 15 µs</code>.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 8.3 · Contar flancos
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un contador cuenta cada <strong>flanco de subida</strong> de un reloj de <strong>4 Hz</strong>. ¿Cuántos conteos hace en 10 segundos y cuánto tarda en llegar a 100?
+</div>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">🔎 Análisis rápido:</strong><br>
+  Hay un flanco de subida por ciclo, es decir, <strong>4 por segundo</strong>.
+</div>
+
+<div align="center">
+
+| Pregunta | Cálculo | Valor |
+| :--- | :--- | :---: |
+| **Conteos en 10 s** | `4 × 10` | **40 conteos** |
+| **Tiempo para llegar a 100** | `100 / 4` | **25 s** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> Hace <strong>40 conteos</strong> en 10 s y llega a 100 en <strong>25 s</strong>.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
+
+---
+
+## ⏱️ Tiempos que limitan a un latch
+
+### 🛡️ Retardo y ventana de seguridad
+
+Un latch real no es instantáneo ni ideal. Tres tiempos describen su comportamiento y su límite de uso:
+
+| Tiempo | Nombre | ¿Qué significa? |
+| :---: | :--- | :--- |
+| **`tpd`** | Retardo de propagación | Lo que tarda la salida en reaccionar después de un cambio en la entrada. |
+| **`tsu`** | Tiempo de establecimiento | Lo que `D` debe permanecer estable **antes** de que `EN` baje. |
+| **`th`** | Tiempo de mantenimiento | Lo que `D` debe seguir estable **después** de que `EN` baje. |
+
+<div align="center">
+  <img src="../Imagenes/ventana_tiempos.png" alt="Ventana prohibida alrededor de la bajada de EN" width="520">
+  <p><em>Figura: Ventana prohibida alrededor de la bajada de EN (aquí D cambia dentro de ella: violación).</em></p>
+</div>
+
+> [!CAUTION]
+> **🛑 Metaestabilidad**
+>
+> Si `D` cambia dentro de la ventana `[EN − tsu, EN + th]` (donde `EN` es el instante en que baja), el latch no sabe qué valor guardar: la salida puede quedarse en un valor intermedio, ni `0` ni `1`, durante un tiempo impredecible. Es una falla difícil de depurar porque ocurre de forma intermitente.
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 9 ⚡</h3>
+  <sub>Práctica de tiempos de un latch</sub>
+</div>
+
+<br>
+
+### 🔹 Ejercicio 9.1 · Ventana de estabilidad
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  Un latch tiene <code>t<sub>su</sub> = 25 ns</code> y <code>t<sub>h</sub> = 3 ns</code>. <code>EN</code> baja en <code>t = 1200 ns</code>. ¿Cuáles de estos cambios de <code>D</code> son seguros: 1150, 1180, 1200 y 1210 ns?
+</div>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">🔎 Análisis rápido:</strong><br>
+  La ventana empieza en <code>1200 − 25 = 1175 ns</code> y termina en <code>1200 + 3 = 1203 ns</code>.
+</div>
+
+<div align="center">
+
+| Cambio de `D` | ¿Dónde cae? | Resultado |
+| :---: | :---: | :---: |
+| **1150 ns** | Antes de la ventana | ✅ Seguro |
+| **1180 ns** | Dentro de la ventana | ❌ Viola `tsu` |
+| **1200 ns** | Dentro de la ventana | ❌ Viola los tiempos |
+| **1210 ns** | Después de la ventana | ✅ Seguro |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> La ventana va de <strong>1175 a 1203 ns</strong>. Son seguros <strong>1150 y 1210 ns</strong>; 1180 y 1200 ns violan los tiempos.
+</div>
+
+<br>
+
+---
+
+### 🔹 Ejercicio 9.2 · Tiempo mínimo antes de bajar EN
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Encabezado:</strong><br>
+  El dato <code>D</code> proviene de otro circuito que lo entrega <strong>40 ns</strong> después de su señal de disparo y el latch exige <code>t<sub>su</sub> = 20 ns</code>. ¿Cuánto debe esperarse, como mínimo, entre el disparo y la bajada de <code>EN</code>?
+</div>
+
+<div align="center">
+
+| Paso | Qué ocurre | Tiempo acumulado |
+| :---: | :--- | :---: |
+| **1°** | El dato aparece después del disparo | **40 ns** |
+| **2°** | Debe quedar estable antes de que `EN` baje (`40 + 20`) | **60 ns** |
+
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-top: 12px;">
+  <strong style="color: #146c43;">✅ Conclusión:</strong> <code>EN</code> debe bajar <strong>al menos 60 ns</strong> después del disparo de la fuente.
+</div>
+
+<br>
+
+---
+
+<div align="center">
+  <sub>✦ • ✦ • ✦</sub>
+</div>
