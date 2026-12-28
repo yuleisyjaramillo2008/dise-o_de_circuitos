@@ -593,7 +593,7 @@ Si el lazo se arma con **NAND** en lugar de NOR, el circuito hace lo mismo pero 
 > [!NOTE]
 > **El apóstrofo importa**
 >
-> En `S'` y `R'` recuerda que la orden se da con un `0`. Si los botones entregan `1` al pulsarse, hay que **invertirlos** antes del latch.
+> En `S'` y `R'` el orden se da con un `0`. Si los botones entregan `1` al pulsarse, hay que **invertirlos** antes del latch.
 
 ---
 
