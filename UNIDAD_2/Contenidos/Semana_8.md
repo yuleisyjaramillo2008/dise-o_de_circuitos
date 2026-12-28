@@ -71,7 +71,16 @@ Se puede representar el **latch** y **flip-flop** en diagramas esquemáticos.
 
 ---
 
+## 📥 Flip-Flop D disparo por flanco
 
+En el flanco activo del reloj, copia el valor que tenga la entrada `D` y lo mantiene guardado hasta el siguiente flanco activo. Su ecuación característica es simplemente **`Q⁺ = D`**.
+
+<div align="center">
+  <img src="../Imagenes/Flip-flop_D.png" alt="Diagrama de tiempos comparando Latch D y Flip-Flop D disparado por flanco de subida" width="600">
+  <p><em>Figura: Comparación en diagrama de tiempos entre un Latch D y un Flip-Flop D (↑).</em></p>
+</div>
+
+---
 
 
 
