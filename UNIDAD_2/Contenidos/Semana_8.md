@@ -1159,7 +1159,7 @@ Por medio de la presente, declaro que para la elaboración del cuaderno correspo
       </td>
       <td align="center">
         <a href="./Semana_9.md">
-          <img src="https://shields.io_➡️-43A047?style=for-the-badge" alt="Semana 9">
+          <img src="https://shields.io" alt="Semana 9">
         </a>
       </td>
     </tr>
