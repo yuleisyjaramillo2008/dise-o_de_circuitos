@@ -71,62 +71,9 @@ Se puede representar el **latch** y **flip-flop** en diagramas esquemáticos.
 
 ---
 
-## 📥 Flip-Flop D disparo por flanco
-
-En el flanco activo del reloj, copia el valor que tenga la entrada `D` y lo mantiene guardado hasta el siguiente flanco activo. Su ecuación característica es simplemente **`Q⁺ = D`**.
-
-<div align="center">
-  <img src="../Imagenes/Flip-flop_D.png" alt="Diagrama de tiempos comparando Latch D y Flip-Flop D disparado por flanco de subida" width="600">
-  <p><em>Figura: Comparación en diagrama de tiempos entre un Latch D y un Flip-Flop D (↑).</em></p>
-</div>
-
----
-
-## 🔄 Flip-Flop JK disparado por flanco
-
-El **flip-flop JK** es el más versátil porque **elimina el estado prohibido** del SR. Cuando $J = K = 1$, en lugar de dar un error, **invierte la salida** (modo *toggle* o conmutación). Su ecuación característica es $Q^+ = J \cdot Q' + K' \cdot Q$.
-
-<div align="center">
-
-| J | K | $Q^+$ | Acción (en el flanco activo) |
-| :---: | :---: | :---: | :--- |
-| 0 | 0 | Q | **Memoria:** conserva el valor actual |
-| 0 | 1 | 0 | **Reset:** pone la salida en 0 |
-| 1 | 0 | 1 | **Set:** pone la salida en 1 |
-| 1 | 1 | Q' | **Toggle (conmutación):** invierte el estado |
-
-</div>
-
-<div align="center">
-  <img src="../Imagenes/Flip-flop%20JK.jpeg" alt="Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida" width="620">
-  <p><em>Figura: Diagrama de tiempos del Flip-Flop JK disparado por flanco de subida.</em></p>
-</div>
-
----
-
 ## ⏱️ Disparo por flanco y estructura maestro-esclavo
 
 El latch responde durante **todo el tiempo** en que su habilitación está activa. El flip-flop, en cambio, responde solamente en un **instante**: el momento en que el reloj cambia de valor. A ese instante se le llama **flanco**.
-
-### 📈 Los flancos del reloj
-
-Un reloj tiene dos flancos en cada ciclo. Un flip-flop se fabrica para reaccionar **a uno solo de los dos**.
-
-| 🏷️ Flanco | 📖 Explicación | 💡 Ejemplo explicativo |
-|:---|:---|:---|
-| <span style="color: #0066cc;"><strong>Subida (↑)</strong></span> | El reloj pasa de `0` a `1`. | Es el momento exacto en que se enciende la señal. |
-| <span style="color: #d97706;"><strong>Bajada (↓)</strong></span> | El reloj pasa de `1` a `0`. | Es el momento exacto en que se apaga la señal. |
-
-El tipo de disparo se reconoce en el símbolo del flip-flop:
-
-- 🔺 Un **triángulo** en la entrada CLK indica que el disparo es por flanco.
-- ⚪ Si además hay un **círculo (burbuja)** delante del triángulo, el disparo es por flanco de **bajada**.
-- Si no hay burbuja, el disparo es por flanco de **subida**.
-
-<div align="center">
-  <img src="../Imagenes/S8_simbolos_flipflops.png" alt="Símbolos de los flip-flops D, T y JK" width="650">
-  <p><em>Figura: Símbolos de los flip-flops D, T y JK con sus entradas asíncronas PRE' y CLR'.</em></p>
-</div>
 
 ### 🧩 Maestro y esclavo
 
