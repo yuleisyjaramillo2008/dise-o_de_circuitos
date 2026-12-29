@@ -1132,6 +1132,8 @@ f = 1,44 / (95 000 Ω · 3,3 µF) ≈ 4,59 Hz</code></pre>
 ## 🤖 Declaración de Uso de Inteligencia Artificial
 Por medio de la presente, declaro que para la elaboración del cuaderno correspondiente a la Semana 8 se han utilizado las herramientas de Inteligencia Artificial Generativa (Modelos de Lenguaje de Gran Escala / LLM) Gemini, desarrollada por Google, y Claude, desarrollada por Anthropic (versión Claude 3.5 Sonnet). Estas herramientas fueron empleadas únicamente como apoyo académico para la estructuración de la información, la explicación de conceptos teóricos, el respaldo en la investigación, la creación de encabezados, la generación de algunas imágenes ilustrativas y la redacción de parte del código en formato Markdown. Asimismo, se deja constancia de que todo el contenido final presentado en este cuaderno ha sido redactado, adaptado y comprendido en su totalidad por mi persona, y que tanto los ejercicios planteados como los resultados alcanzados fueron resueltos y desarrollados de manera propia e independiente. Finalmente, certifico que cada aporte, explicación o código generado mediante estas inteligencias artificiales fue debidamente revisado, verificado y comprobado por mí antes de su inclusión en el presente trabajo. 
 
+---
+
 ### Navegación
 
 <div align="center">
