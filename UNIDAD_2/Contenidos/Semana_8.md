@@ -1134,41 +1134,41 @@ Por medio de la presente, declaro que para la elaboración del cuaderno correspo
 
 ---
 
-### Navegación
+## Navegación
 
 <div align="center">
-  <a href="../Practicas/APE_7_Diseño.pdf">
-    <img src="https://shields.io" alt="Ver Práctica APE 7" height="45">
+  <a href="../Practicas/APE_7_Dise%C3%B1o.pdf">
+    <img src="https://img.shields.io/badge/📁_VER_PRÁCTICA_APE_07_(PDF)-8E24AA?style=for-the-badge" alt="Ver práctica APE 07 (PDF)">
   </a>
 </div>
 
 <br>
 
-<table border="0" cellspacing="10" cellpadding="10" align="center">
-  <tr align="center">
-    <td>
-      <a href="./Semana_7.md">
-        <img src="https://shields.io" alt="Ir a Semana 7">
-      </a>
-    </td>
-    <td>
-      <a href="#inicio">
-        <img src="https://shields.io" alt="Subir al inicio">
-      </a>
-    </td>
-    <td>
-      <a href="./Semana_9.md">
-        <img src="https://shields.io" alt="Ir a Semana 9">
-      </a>
-    </td>
-  </tr>
-  <tr align="center">
-    <td colspan="3">
-      <a href="../README.md">
-        <img src="https://shields.io" alt="Regresar al README de Unidad 2">
-      </a>
-    </td>
-  </tr>
-</table>
-
-<a name="final"></a>
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="./Semana_7.md">
+          <img src="https://img.shields.io/badge/⬅️_SEMANA_7-039BE5?style=for-the-badge" alt="Semana 7">
+        </a>
+      </td>
+      <td align="center">
+        <a href="#inicio">
+          <img src="https://img.shields.io/badge/⬆️_SUBIR_AL_INICIO-43A047?style=for-the-badge" alt="Subir al inicio">
+        </a>
+      </td>
+      <td align="center">
+        <a href="./Semana_9.md">
+          <img src="https://shields.io_➡️-43A047?style=for-the-badge" alt="Semana 9">
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3" align="center">
+        <a href="../README.md">
+          <img src="https://img.shields.io/badge/💜_ÍNDICE_DE_LA_UNIDAD_2_(README)-6A1B9A?style=for-the-badge" alt="Índice de la Unidad 2 (README)">
+        </a>
+      </td>
+    </tr>
+  </table>
+</div>
