@@ -71,6 +71,107 @@ Se puede representar el **latch** y **flip-flop** en diagramas esquemáticos.
 
 ---
 
+## 🔁 Del latch al flip-flop
+
+### 🧠 Lo que ya se conoce y lo que falta
+
+En la semana 7 se estudió el **latch**: un circuito que guarda un bit gracias a la **realimentación**, es decir, a que su salida regresa a la entrada. El latch D tiene una entrada de datos **D** y una habilitación **EN**.
+
+| 🏷️ Habilitación | 📖 Explicación | 💡 Ejemplo explicativo |
+|:---|:---|:---|
+| <span style="color: #198754;"><strong>EN = 1</strong></span> | El latch es **transparente**: Q copia a D. | Si D cambia a 1, Q también cambia a 1. |
+| <span style="color: #dc3545;"><strong>EN = 0</strong></span> | El latch **retiene** el dato. | Aunque D cambie, Q conserva su último valor. |
+
+Esto sirve para guardar un dato, pero tiene una limitación importante al construir sistemas grandes: **el latch responde durante todo el tiempo en que la habilitación está activa**.
+
+Si D cambia varias veces mientras EN = 1, Q cambia varias veces siguiéndola. No existe un instante único en el que se «tome la foto» del dato. Cuando hay muchos latches conectados entre sí, esta respuesta continua provoca **carreras**: la salida de uno cambia la entrada de otro mientras este todavía está abierto, y el resultado deja de ser predecible.
+
+> 🎓 **Analogía:** el latch es como una puerta de cristal que se abre durante un tiempo: mientras está abierta, desde fuera se ve todo lo que pasa detrás. El flip-flop es como una cámara fotográfica: captura una imagen en el instante exacto del disparo y la conserva hasta el siguiente.
+
+### 🎯 La solución: sincronizar por flanco
+
+<div style="background-color: #f0f7ff; border-left: 5px solid #0066cc; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #004c99; font-size: 1.05em;">📘 Definición:</strong><br>
+  Un <strong>flip-flop disparado por flanco</strong> solo puede cambiar de estado en el instante en que el reloj pasa de 0 a 1 (<strong>flanco de subida</strong>) o de 1 a 0 (<strong>flanco de bajada</strong>). Entre un flanco y otro ignora lo que ocurra en sus entradas.
+</div>
+
+<div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #4c2889; font-size: 1.05em;">⚙️ ¿Por qué se vuelve predecible el sistema?</strong><br>
+  <ul>
+    <li>Todos los flip-flops que comparten el reloj cambian en el mismo instante.</li>
+    <li>Cada uno decide su nuevo estado a partir de valores que ya estaban estables antes del flanco.</li>
+    <li>Por eso la sincronización por flanco permite que un sistema digital complejo funcione de forma ordenada.</li>
+  </ul>
+</div>
+
+<div align="center">
+  <img src="../Imagenes/S8_latch_vs_flipflop.png" alt="Comparación entre un latch D y un flip-flop D" width="750">
+  <p><em>Figura: Con las mismas señales CLK y D, el latch copia D mientras CLK = 1; el flip-flop solo captura D en cada flanco de subida.</em></p>
+</div>
+
+**Lectura del primer ciclo:**
+
+| Elemento | ¿Qué ocurre? | Q |
+|:---:|:---:|:---:|
+| Señal D | Vale 0 antes del flanco y pasa a 1 mientras CLK está en alto. | — |
+| Latch | Como está habilitado, copia el 1 de inmediato. | 1 |
+| Flip-flop | Captura el 0 que había justo antes del flanco y lo mantiene hasta el siguiente. | 0 |
+
+<div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <sub>Práctica de latch y flip-flop</sub>
+</div>
+
+<br>
+
+### 📝 Ejercicio 1.1: Latch o flip-flop
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Enunciado:</strong><br>
+  Se pide clasificar cada descripción como propia de un latch o de un flip-flop disparado por flanco:<br>a) La salida puede cambiar varias veces durante un mismo nivel alto del reloj.<br>b) La salida cambia solo en el instante de subida del reloj.<br>c) Se le llama «transparente».<br>d) Ignora los cambios de D entre dos flancos.
+</div>
+
+**Pregunta de control:** ¿el circuito responde durante un **intervalo** o solo en un **instante**? Si es durante un intervalo, es un latch; si es en un instante, es un flip-flop.
+
+| Inciso | Razón | Tipo |
+|:---:|:---:|:---:|
+| a | Cambia varias veces durante un intervalo. | Latch |
+| b | Solo cambia en el instante de subida. | Flip-flop |
+| c | Ser transparente significa copiar D mientras EN = 1. | Latch |
+| d | Entre flancos no responde a D. | Flip-flop |
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #146c43;">✅ Respuesta:</strong> a) latch; b) flip-flop; c) latch; d) flip-flop.
+</div>
+
+### 📝 Ejercicio 1.2: Cuántas veces puede cambiar Q
+
+<div style="background-color: #fff8c5; border-left: 5px solid #d4a72c; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #7d4e00; font-size: 1.05em;">📋 Enunciado:</strong><br>
+  El reloj de un latch D (EN = CLK) permanece 4 ms en alto y durante ese tiempo la señal D cambia 3 veces. Se pide determinar el número máximo de cambios de Q en ese nivel alto y compararlo con el de un flip-flop D de flanco de subida, que tiene un solo flanco en ese intervalo.
+</div>
+
+**Paso 1: al abrirse el latch.** Cuando EN pasa a 1, Q toma el valor actual de D. Si era distinto al que tenía guardado, se produce **1 cambio**.
+
+**Paso 2: mientras está abierto.** Q sigue a D en cada una de sus variaciones, lo que suma **3 cambios**.
+
+**Paso 3: el flip-flop.** Solo reacciona en el flanco y en el intervalo hay uno.
+
+<div align="center">
+<pre><code>Latch:      1 + 3 = 4 cambios como máximo
+Flip-flop:  1 cambio como máximo</code></pre>
+</div>
+
+<div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+  <strong style="color: #146c43;">✅ Respuesta:</strong> el latch puede cambiar hasta 4 veces; el flip-flop, como máximo 1.
+</div>
+
+---
+<div align="center"><sub>✦ • ✦ • ✦</sub></div>
+
+---
+
+
 ## ⏱️ Disparo por flanco y estructura maestro-esclavo
 
 El latch responde durante **todo el tiempo** en que su habilitación está activa. El flip-flop, en cambio, responde solamente en un **instante**: el momento en que el reloj cambia de valor. A ese instante se le llama **flanco**.
