@@ -1135,8 +1135,8 @@ Por medio de la presente, declaro que para la elaboración del cuaderno correspo
 ### Navegación
 
 <div align="center">
-  <a href="../Practicas/APE07_FlipFlops.pdf">
-    <img src="https://img.shields.io/badge/📂%20%20%20%20VER%20PRÁCTICA%20APE%2007%20(PDF)%20%20%20%20-9C27B0?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Ver Práctica APE 07" height="45">
+  <a href="../Practicas/APE_7_Diseño.pdf">
+    <img src="https://shields.io" alt="Ver Práctica APE 7" height="45">
   </a>
 </div>
 
@@ -1146,30 +1146,27 @@ Por medio de la presente, declaro que para la elaboración del cuaderno correspo
   <tr align="center">
     <td>
       <a href="./Semana_7.md">
-        <img src="https://img.shields.io/badge/⬅️_SEMANA_7-2196F3?style=for-the-badge" alt="Ir a Semana 7">
+        <img src="https://shields.io" alt="Ir a Semana 7">
       </a>
     </td>
     <td>
       <a href="#inicio">
-        <img src="https://img.shields.io/badge/⬆️_SUBIR_AL_INICIO-4CAF50?style=for-the-badge" alt="Subir al inicio">
+        <img src="https://shields.io" alt="Subir al inicio">
       </a>
     </td>
     <td>
       <a href="./Semana_9.md">
-        <img src="https://img.shields.io/badge/SEMANA_9_➡️-4CAF50?style=for-the-badge" alt="Ir a Semana 9">
+        <img src="https://shields.io" alt="Ir a Semana 9">
       </a>
     </td>
   </tr>
   <tr align="center">
     <td colspan="3">
       <a href="../README.md">
-        <img src="https://img.shields.io/badge/💜_ÍNDICE_DE_LA_UNIDAD_2_(README)-673AB7?style=for-the-badge" alt="Regresar al README de Unidad 2">
+        <img src="https://shields.io" alt="Regresar al README de Unidad 2">
       </a>
     </td>
   </tr>
 </table>
 
 <a name="final"></a>
-
-
-
