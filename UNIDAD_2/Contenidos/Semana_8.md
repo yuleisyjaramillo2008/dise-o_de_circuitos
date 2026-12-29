@@ -71,32 +71,8 @@ Se puede representar el **latch** y **flip-flop** en diagramas esquemáticos.
 
 ---
 
-## 🔁 Del latch al flip-flop
-
-### 🧠 Lo que ya se conoce y lo que falta
-
-En la semana 7 se estudió el **latch**: un circuito que guarda un bit gracias a la **realimentación**, es decir, a que su salida regresa a la entrada. El latch D tiene una entrada de datos **D** y una habilitación **EN**.
-
-| 🏷️ Habilitación | 📖 Explicación | 💡 Ejemplo explicativo |
-|:---|:---|:---|
-| <span style="color: #198754;"><strong>EN = 1</strong></span> | El latch es **transparente**: Q copia a D. | Si D cambia a 1, Q también cambia a 1. |
-| <span style="color: #dc3545;"><strong>EN = 0</strong></span> | El latch **retiene** el dato. | Aunque D cambie, Q conserva su último valor. |
-
-Esto sirve para guardar un dato, pero tiene una limitación importante al construir sistemas grandes: **el latch responde durante todo el tiempo en que la habilitación está activa**.
-
-Si D cambia varias veces mientras EN = 1, Q cambia varias veces siguiéndola. No existe un instante único en el que se «tome la foto» del dato. Cuando hay muchos latches conectados entre sí, esta respuesta continua provoca **carreras**: la salida de uno cambia la entrada de otro mientras este todavía está abierto, y el resultado deja de ser predecible.
-
-> 🎓 **Analogía:** el latch es como una puerta de cristal que se abre durante un tiempo: mientras está abierta, desde fuera se ve todo lo que pasa detrás. El flip-flop es como una cámara fotográfica: captura una imagen en el instante exacto del disparo y la conserva hasta el siguiente.
-
-### 🎯 La solución: sincronizar por flanco
-
-<div style="background-color: #f0f7ff; border-left: 5px solid #0066cc; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
-  <strong style="color: #004c99; font-size: 1.05em;">📘 Definición:</strong><br>
-  Un <strong>flip-flop disparado por flanco</strong> solo puede cambiar de estado en el instante en que el reloj pasa de 0 a 1 (<strong>flanco de subida</strong>) o de 1 a 0 (<strong>flanco de bajada</strong>). Entre un flanco y otro ignora lo que ocurra en sus entradas.
-</div>
-
 <div style="background-color: #f8f9fa; border-left: 5px solid #6f42c1; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
-  <strong style="color: #4c2889; font-size: 1.05em;">⚙️ ¿Por qué se vuelve predecible el sistema?</strong><br>
+  <strong style="color: #4c2889; font-size: 1.05em;">⚙️ ¿Por qué se vuelve predecible el sistema con flip-flop?</strong><br>
   <ul>
     <li>Todos los flip-flops que comparten el reloj cambian en el mismo instante.</li>
     <li>Cada uno decide su nuevo estado a partir de valores que ya estaban estables antes del flanco.</li>
@@ -173,14 +149,11 @@ Flip-flop:  1 cambio como máximo</code></pre>
 
 
 ## ⏱️ Disparo por flanco y estructura maestro-esclavo
-
-El latch responde durante **todo el tiempo** en que su habilitación está activa. El flip-flop, en cambio, responde solamente en un **instante**: el momento en que el reloj cambia de valor. A ese instante se le llama **flanco**.
-
 ### 🧩 Maestro y esclavo
 
 <div style="background-color: #f0f7ff; border-left: 5px solid #0066cc; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
   <strong style="color: #004c99; font-size: 1.05em;">📘 Definición:</strong><br>
-  Una forma clásica de construir un flip-flop consiste en conectar <strong>dos latches D en serie</strong> con habilitaciones opuestas. El primero se llama <strong>maestro</strong> y el segundo <strong>esclavo</strong>.
+  Una forma clásica de construir un flip-flop consiste en conectar <strong>dos latches D en serie</strong> con habilitaciones opuestas (mientras uno esta en encendido y el otro está apagado). El primero se llama <strong>maestro</strong> y el segundo <strong>esclavo</strong>.
 </div>
 
 <div align="center">
@@ -295,8 +268,6 @@ El símbolo Q<sup>+</sup> representa el **estado siguiente**, es decir, el valor
 | 2 | 1 | 1 | Q pasa a 1. |
 | 3 | 1 | 1 | Q se mantiene en 1. |
 | 4 | 0 | 0 | Q baja a 0. |
-
-> 🎓 **Analogía:** un flip-flop D se parece a un estudiante que copia lo que ve en el pizarrón en el momento exacto en que suena el timbre. Lo que se escriba después no cuenta hasta el próximo timbre.
 
 ### 🔧 ¿Para qué sirve?
 
@@ -421,8 +392,6 @@ El símbolo ⊕ representa la operación XOR.
 </div>
 
 En el ejemplo, T vale 1 en los flancos 1, 2, 4 y 6, y vale 0 en los flancos 3 y 5. Partiendo de Q = 0, la salida **sube, baja, se queda, sube, se queda y baja**.
-
-> 🎓 **Analogía:** es como un interruptor de pulsador alternante. Cada pulsación (T = 1) cambia la luz entre encendida y apagada; si no se pulsa (T = 0), la luz se queda como estaba.
 
 ### ➗ El divisor de frecuencia
 
@@ -965,24 +934,6 @@ Q0 conmuta en cada flanco de subida del reloj, Q1 en cada flanco de subida de Q0
   <strong style="color: #146c43;">✅ Respuesta:</strong> Q0 = 4 kHz, Q1 = 2 kHz y Q2 = 1 kHz, así que la salida final es el reloj dividido entre 8. Además, al leer Q2 Q1 Q0 como un número binario se observa una cuenta <strong>descendente</strong> de 7 a 0.
 </div>
 
-### 🔘 El reto de la semana 7: un pulsador que enciende y apaga
-
-El reto consiste en que un pulsador encienda una lámpara con el primer toque y la apague con el segundo. Solo con compuertas no es posible, porque hace falta **memoria** y reaccionar **una sola vez por pulsación**. La solución es un flip-flop T con T = 1 cuyo reloj es el pulsador: cada flanco de subida invierte la lámpara.
-
-El problema práctico es el **rebote**: un pulsador mecánico produce varios flancos falsos al cerrarse y cada uno haría conmutar al flip-flop. Para evitarlo, primero se limpia la señal del pulsador con el **latch NAND** de la semana 7 y su salida se usa como reloj del flip-flop T. Este circuito antirrebote requiere un pulsador de dos contactos (un conmutador con posición normalmente abierta y normalmente cerrada).
-
-<div align="center">
-  <img src="../Imagenes/S8_rebotes_pulsador.png" alt="Efecto del rebote del pulsador" width="750">
-  <p><em>Figura: Sin el latch, los rebotes producen conmutaciones falsas; con el latch, cada pulsación produce exactamente una conmutación.</em></p>
-</div>
-
-> 💡 **Lo que se logra:** en tres pulsaciones, el pulsador directo genera 7 flancos de subida, por lo que la lámpara cambia 7 veces y su estado final depende de cuántos rebotes ocurran. Con el latch hay solo 3 flancos y la lámpara cambia exactamente tres veces: encendida, apagada y encendida.
-
----
-<div align="center"><sub>✦ • ✦ • ✦</sub></div>
-
----
-
 ## 🔍 Método de trazado y análisis con flip-flops
 
 ### 🪜 Procedimiento
@@ -1060,92 +1011,6 @@ El problema práctico es el **rebote**: un pulsador mecánico produce varios fla
 <div style="background-color: #e6ffed; border-left: 5px solid #198754; padding: 12px; border-radius: 6px; margin-bottom: 16px;">
   <strong style="color: #146c43;">✅ Respuesta:</strong> con flanco ↑, Q = 1, 1, 0, 0, 1, 0. Con flanco ↓, Q = 0, 1, 1, 1, 1, 0.
 </div>
-
----
-<div align="center"><sub>✦ • ✦ • ✦</sub></div>
-
----
-
-## 🧪 Práctica APE 07: flip-flops y disparo por flanco (preinforme)
-
-### 🎯 ¿Qué pide la guía según el sílabo?
-
-La práctica consiste en simular flip-flops D y JK, verificar su respuesta ante flancos de subida y de bajada, comprobar el efecto de las entradas asíncronas y contrastar el latch con el flip-flop ante la misma señal. Se entrega el diseño previo y el informe en el formato institucional, contrastando lo que se predijo con lo que mide la simulación.
-
-### 🔌 Circuito integrado 74LS74 (dos flip-flops D)
-
-<div align="center">
-  <img src="../Imagenes/S8_pines_74LS74.png" alt="Distribución de pines del 74LS74" width="400">
-  <p><em>Figura: Distribución de pines del 74LS74 en vista superior. Conviene verificarla con la hoja de datos del fabricante.</em></p>
-</div>
-
-| Función | Pines (flip-flop 1) | Pines (flip-flop 2) |
-|:---:|:---:|:---:|
-| Dato D | 2 | 12 |
-| Reloj CLK | 3 | 11 |
-| Preajuste PRE' (activo en bajo) | 4 | 10 |
-| Borrado CLR' (activo en bajo) | 1 | 13 |
-| Salidas Q y Q' | 5 y 6 | 9 y 8 |
-| Alimentación | VCC = 14 | GND = 7 |
-
-> 📌 **Dato para el JK:** el 74LS74 se dispara por flanco de subida. Para flip-flops JK se puede usar el 74LS76 o el 74LS112, que se disparan por flanco de bajada; los pines se consultan en su hoja de datos.
-
-### 🔮 Predicciones antes de simular (diseño previo)
-
-| Experimento | Resultado esperado | Resultado medido en la simulación |
-|:---|:---|:---|
-| D con flanco de subida y D cambiando en el nivel alto | Q ignora el cambio y copia D solo en ↑ |  |
-| JK con J = K = 1 y reloj | Q conmuta en cada flanco activo |  |
-| Flanco de bajada en el JK | Q cambia en ↓, no en ↑ |  |
-| CLR' = 0 con D = 1 y reloj activo | Q = 0 de inmediato y se ignora el reloj |  |
-| PRE' = 0 con D = 0 y reloj activo | Q = 1 de inmediato y se ignora el reloj |  |
-| Latch D y flip-flop D con la misma señal | El latch copia durante todo el nivel alto; el flip-flop solo en ↑ |  |
-
-### 🛠️ Sugerencias para simular
-
-- Se recomienda un reloj lento (por ejemplo, 1 Hz o un pulsador) para ver las transiciones, y después uno rápido para observar el cronograma.
-- PRE' y CLR' se conectan a `1` cuando no se usan.
-- Al comenzar, conviene aplicar un pulso a CLR' para partir de Q = 0.
-- Para contrastar latch y flip-flop se usa el mismo reloj y la misma D, cambiando D mientras el reloj está en alto.
-- Las diferencias entre lo previsto y lo observado se anotan y se explican, porque el sílabo lo valora de forma explícita.
-
-### 📸 Capturas de la simulación
-
-**Captura 1:** Flip-flop D con la señal D cambiando en el nivel alto del reloj.
-
-<!-- Al guardar la captura como Imagenes/Sim_FF_D.png, se quitan las marcas de comentario de la línea siguiente.
-<div align="center"><img src="../Imagenes/Sim_FF_D.png" alt="Flip-flop D con la señal D cambiando en el nivel alto del reloj" width="650"><p><em>Figura: Flip-flop D con la señal D cambiando en el nivel alto del reloj.</em></p></div>
--->
-
-> 🖼️ *Espacio reservado para la captura `Sim_FF_D.png`.*
-
-**Captura 2:** Flip-flop JK con J = K = 1 y reloj.
-
-<!-- Al guardar la captura como Imagenes/Sim_FF_JK.png, se quitan las marcas de comentario de la línea siguiente.
-<div align="center"><img src="../Imagenes/Sim_FF_JK.png" alt="Flip-flop JK con J = K = 1 y reloj" width="650"><p><em>Figura: Flip-flop JK con J = K = 1 y reloj.</em></p></div>
--->
-
-> 🖼️ *Espacio reservado para la captura `Sim_FF_JK.png`.*
-
-**Captura 3:** Efecto de PRE' y CLR'.
-
-<!-- Al guardar la captura como Imagenes/Sim_Asincronas.png, se quitan las marcas de comentario de la línea siguiente.
-<div align="center"><img src="../Imagenes/Sim_Asincronas.png" alt="Efecto de PRE' y CLR'" width="650"><p><em>Figura: Efecto de PRE' y CLR'.</em></p></div>
--->
-
-> 🖼️ *Espacio reservado para la captura `Sim_Asincronas.png`.*
-
-**Captura 4:** Latch D frente a flip-flop D con la misma señal.
-
-<!-- Al guardar la captura como Imagenes/Sim_Latch_vs_FF.png, se quitan las marcas de comentario de la línea siguiente.
-<div align="center"><img src="../Imagenes/Sim_Latch_vs_FF.png" alt="Latch D frente a flip-flop D con la misma señal" width="650"><p><em>Figura: Latch D frente a flip-flop D con la misma señal.</em></p></div>
--->
-
-> 🖼️ *Espacio reservado para la captura `Sim_Latch_vs_FF.png`.*
-
-**Observaciones y diferencias respecto a lo esperado:**
-
-*(Pendiente de completar después de la simulación.)*
 
 ---
 <div align="center"><sub>✦ • ✦ • ✦</sub></div>
@@ -1254,40 +1119,18 @@ f = 1,44 / (95 000 Ω · 3,3 µF) ≈ 4,59 Hz</code></pre>
 
 ## ❓ Dudas Existentes
 
-| N.º | Duda | Forma de resolverla (tutoría, lectura o práctica) | Resuelta |
-|:---:|:---:|:---:|:---:|
-| 1 |  |  |  |
-| 2 |  |  |  |
-| 3 |  |  |  |
-| 4 |  |  |  |
-| 5 |  |  |  |
-
----
-<div align="center"><sub>✦ • ✦ • ✦</sub></div>
+| N.º | Duda |
+|:---:|:---|
+| 1 | ¿Qué pasa si la entrada `D` cambia exactamente en el mismo instante que ocurre el flanco del reloj? |
+| 2 | Si un flip-flop es de flanco de subida, ¿qué hace mientras el reloj está en `1` fijo o en `0` fijo? |
+| 3 | Cuando una señal pasa por varios flip-flops en cadena (como en el divisor de frecuencia), ¿el cambio de salida ocurre exactamente al mismo tiempo o hay un pequeño retraso? |
+| 4 | ¿Por qué se necesitan dos flip-flops en serie para leer un botón y no basta con uno solo? |
+| 5 | Si activo `CLR'` o `PRE'` a mitad de un ciclo, ¿tengo que esperar al siguiente flanco del reloj para ver el cambio en `Q`? |
 
 ---
 
 ## 🤖 Declaración de Uso de Inteligencia Artificial
-
-| Campo | Detalle |
-|:---|:---|
-| Herramienta | Claude (Anthropic) |
-| Finalidad | Apoyo en la redacción de explicaciones, adaptación a Markdown, revisión y resolución de ejercicios y elaboración o ajuste de diagramas de la semana 8. |
-| Procedimiento de verificación aplicado por la estudiante | *(Pendiente de completar por la autora.)* |
-| Partes elaboradas personalmente | *(Pendiente de completar por la autora.)* |
-
-### 📚 Bibliografía
-
-- Carpinelli, J. D. (2023). *An Animated Introduction to Digital Logic Design*. New Jersey Institute of Technology.
-- Bégin, G. (2023). *Circuits logiques combinatoires et séquentiels*.
-- Pedroni, V. A. (2020). *Circuit Design with VHDL*. The MIT Press.
-- Sinche Cueva, L. D. (2026). Sílabo de Diseño de Circuitos. Universidad Nacional de Loja.
-- Hojas de datos de los circuitos 74LS74, 74LS76, 74LS112 y 74LS75.
-
----
-<div align="center"><sub>✦ • ✦ • ✦</sub></div>
-
----
+Por medio de la presente, declaro que para la elaboración del cuaderno correspondiente a la Semana 8 se han utilizado las herramientas de Inteligencia Artificial Generativa (Modelos de Lenguaje de Gran Escala / LLM) Gemini, desarrollada por Google, y Claude, desarrollada por Anthropic (versión Claude 3.5 Sonnet). Estas herramientas fueron empleadas únicamente como apoyo académico para la estructuración de la información, la explicación de conceptos teóricos, el respaldo en la investigación, la creación de encabezados, la generación de algunas imágenes ilustrativas y la redacción de parte del código en formato Markdown. Asimismo, se deja constancia de que todo el contenido final presentado en este cuaderno ha sido redactado, adaptado y comprendido en su totalidad por mi persona, y que tanto los ejercicios planteados como los resultados alcanzados fueron resueltos y desarrollados de manera propia e independiente. Finalmente, certifico que cada aporte, explicación o código generado mediante estas inteligencias artificiales fue debidamente revisado, verificado y comprobado por mí antes de su inclusión en el presente trabajo. 
 
 ### Navegación
 
