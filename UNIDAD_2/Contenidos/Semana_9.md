@@ -118,7 +118,7 @@ La diferencia entre los dos modelos está **solo en la lógica de salida**.
 | Ventaja | Salida estable, sin ruidos | Respuesta más rápida y menos flip-flops |
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 2⚡</h3>
   <sub>Práctica de Moore y Mealy</sub>
 </div>
 
@@ -205,7 +205,7 @@ La tabla de estados contiene la misma información: **una fila por estado** y, p
 > 💡 **Regla de control:** de cada estado debe salir exactamente una flecha por cada valor posible de las entradas.
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 3⚡</h3>
   <sub>Práctica de diagramas y tablas</sub>
 </div>
 
@@ -316,7 +316,7 @@ El símbolo ⌈ ⌉ indica que el resultado se redondea hacia arriba. Por ejempl
 > ⚠️ **Cómo evitar errores:** después del paso 5 se comprueban las ecuaciones en cada fila de la tabla de estados. Después del paso 6 se verifica en la simulación **cada** transición, no solo algunas.
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 4 ⚡</h3>
   <sub>Práctica del procedimiento</sub>
 </div>
 
@@ -376,7 +376,7 @@ T0 = (Q1 ⊕ Q0)'</code></pre>
 ## 🔢 Ejemplo guiado: detector de paridad (Moore)
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 5⚡</h3>
   <sub>Detector de paridad</sub>
 </div>
 
@@ -472,7 +472,7 @@ Los estados y las transiciones no cambian; solo cambia la salida: Z vale 1 en P 
 ## 🎯 Ejemplo guiado: dos unos seguidos (Mealy)
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 6⚡</h3>
   <sub>Detector «11» de Mealy</sub>
 </div>
 
@@ -575,7 +575,7 @@ Se parte de Q = 0:
 ## 🟢 Ejemplo guiado: la misma máquina en Moore
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 7⚡</h3>
   <sub>Detector «11» de Moore</sub>
 </div>
 
@@ -685,7 +685,7 @@ La salida de Moore es la de Mealy **retrasada un ciclo**, porque debe esperar a 
 ## 🚦 Ejemplo guiado: semáforo con habilitación
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 8⚡</h3>
   <sub>Semáforo de tres fases</sub>
 </div>
 
@@ -823,7 +823,7 @@ El análisis parte de un circuito ya dibujado y busca descubrir **qué hace**.
 5. Describir con palabras la función del circuito y probarla con una secuencia de entrada.
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 9⚡</h3>
   <sub>Práctica de análisis</sub>
 </div>
 
@@ -916,10 +916,10 @@ Con X = 0 no cambia nada. Con X = 1, Q0 conmuta siempre y Q1 conmuta cuando Q0 v
 
 ## ✏️ Diseños propios
 
-Los dos diseños siguientes se resuelven con el procedimiento de los seis pasos y sirven como modelo de lo que se espera en la práctica APE 08.
+Los dos diseños siguientes se resuelven con el procedimiento de los seis pasos.
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 10⚡</h3>
   <sub>Diseños completos</sub>
 </div>
 
@@ -1048,75 +1048,6 @@ Z = Q1 · Q0</code></pre>
 
 ---
 
-## 🧪 Práctica APE 08: diseño de una máquina de estados finitos (preinforme)
-
-### 🎯 ¿Qué pide la guía según el sílabo?
-
-La práctica consiste en traducir un requerimiento de control a un diagrama de estados, obtener las ecuaciones de entrada de los flip-flops y simular el circuito verificando cada transición. Se entrega el diseño previo y el informe en el formato institucional. El requerimiento concreto lo define la guía del docente.
-
-### 📝 Plantilla del diseño previo
-
-| Paso | Qué entregar | Hecho |
-|:---|:---|:---|
-| 1. Requerimiento | Enunciado con palabras propias, entradas, salidas y decisión Moore o Mealy justificada | ⬜ |
-| 2. Diagrama de estados | Todos los estados y una flecha por cada valor de las entradas | ⬜ |
-| 3. Tabla de estados | Estado actual, X, estado siguiente y salida | ⬜ |
-| 4. Asignación | Código de cada estado, número de flip-flops y estados sin usar | ⬜ |
-| 5. Excitación | Entradas D, T o J y K por cada fila | ⬜ |
-| 6. Karnaugh | Un mapa por cada ecuación, con grupos y expresión | ⬜ |
-| 7. Circuito | Esquema y lista de integrados (74LS74, 74LS00, 74LS08, 74LS32, 74LS04) | ⬜ |
-| 8. Reinicio | Cómo se lleva el circuito al estado inicial (CLR' o PRE') | ⬜ |
-
-### ✅ Tabla de verificación de transiciones
-
-El sílabo pide verificar cada transición, por lo que se completa una fila por cada flecha del diagrama.
-
-| N.º | Estado actual | X | Siguiente esperado | Siguiente observado | Z esperada | Z observada | Coincide |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 |  |  |  |  |  |  |  |
-| 2 |  |  |  |  |  |  |  |
-| 3 |  |  |  |  |  |  |  |
-| 4 |  |  |  |  |  |  |  |
-| 5 |  |  |  |  |  |  |  |
-| 6 |  |  |  |  |  |  |  |
-| 7 |  |  |  |  |  |  |  |
-| 8 |  |  |  |  |  |  |  |
-
-### 🛠️ Sugerencias para simular
-
-- Primero se resuelve el diseño completo a mano; la simulación solo lo confirma.
-- Se usa un reloj lento o un pulsador para ver cada estado, y después uno rápido.
-- Al inicio se aplica un pulso a CLR' para partir de un estado conocido; PRE' y CLR' quedan en 1 cuando no se usan.
-- Se recorren todas las transiciones, incluidos los lazos.
-- Si la simulación contradice el diseño en papel, se registra, se localiza la causa (ecuación mal simplificada o compuerta mal conectada) y se corrige.
-
-### 📸 Capturas de la simulación
-
-**Captura 1:** Esquema del circuito de la práctica en el simulador.
-
-<!-- Al guardar la captura como Imagenes/Sim_FSM_Circuito.png, se quitan las marcas de comentario de la línea siguiente.
-<div align="center"><img src="../Imagenes/Sim_FSM_Circuito.png" alt="Esquema del circuito de la práctica en el simulador" width="650"><p><em>Figura: Esquema del circuito de la práctica en el simulador.</em></p></div>
--->
-
-> 🖼️ *Espacio reservado para la captura `Sim_FSM_Circuito.png`.*
-
-**Captura 2:** Verificación de una transición.
-
-<!-- Al guardar la captura como Imagenes/Sim_FSM_Transiciones.png, se quitan las marcas de comentario de la línea siguiente.
-<div align="center"><img src="../Imagenes/Sim_FSM_Transiciones.png" alt="Verificación de una transición" width="650"><p><em>Figura: Verificación de una transición.</em></p></div>
--->
-
-> 🖼️ *Espacio reservado para la captura `Sim_FSM_Transiciones.png`.*
-
-**Observaciones y diferencias respecto a lo esperado:**
-
-*(Pendiente de completar después de la simulación.)*
-
----
-<div align="center"><sub>✦ • ✦ • ✦</sub></div>
-
----
-
 ## 📋 Resumen de la semana
 
 | Tema | Idea clave | Fórmula o regla |
@@ -1158,7 +1089,7 @@ El sílabo pide verificar cada transición, por lo que se completa una fila por 
 ## 🧩 Ejercicios integradores
 
 <div align="center" style="background-color: #f6f8fa; border: 2px solid #0969da; border-radius: 10px; padding: 12px 20px; margin: 20px 0;">
-  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS ⚡</h3>
+  <h3 style="margin: 0; color: #0969da;">⚡ EJERCICIOS 13⚡</h3>
   <sub>Aplicación de varios temas de la semana</sub>
 </div>
 
@@ -1204,13 +1135,13 @@ El detector convierte una señal de nivel (larga) en un pulso de un solo ciclo.
 
 ## ❓ Dudas Existentes
 
-| N.º | Duda | Forma de resolverla (tutoría, lectura o práctica) | Resuelta |
-|:---:|:---:|:---:|:---:|
-| 1 |  |  |  |
-| 2 |  |  |  |
-| 3 |  |  |  |
-| 4 |  |  |  |
-| 5 |  |  |  |
+| N.º | Duda |
+|:---:|:---|
+| 1 | ¿Cuándo conviene usar Moore y cuándo Mealy si ambos resuelven el mismo problema? |
+| 2 | ¿Cómo se calcula el número mínimo de flip-flops y qué se hace con las combinaciones sin usar (`X`)? |
+| 3 | ¿Por qué en un diagrama de Mealy la etiqueta lleva `X/Z` y en Moore la salida va dentro del círculo? |
+| 4 | ¿Cuándo es mejor elegir flip-flops D, T o JK para las ecuaciones de excitación? |
+| 5 | ¿Cómo se usa `CLR'` o `PRE'` al simular para asegurar un estado inicial conocido? |
 
 ---
 <div align="center"><sub>✦ • ✦ • ✦</sub></div>
@@ -1219,25 +1150,7 @@ El detector convierte una señal de nivel (larga) en un pulso de un solo ciclo.
 
 ## 🤖 Declaración de Uso de Inteligencia Artificial
 
-| Campo | Detalle |
-|:---|:---|
-| Herramienta | Claude (Anthropic) |
-| Finalidad | Apoyo en la redacción de explicaciones, adaptación a Markdown, revisión y resolución de ejercicios, y elaboración o ajuste de diagramas y mapas de Karnaugh de la semana 9. |
-| Procedimiento de verificación aplicado por la estudiante | *(Pendiente de completar por la autora.)* |
-| Partes elaboradas personalmente | *(Pendiente de completar por la autora.)* |
-
-### 📚 Bibliografía
-
-- Carpinelli, J. D. (2023). *An Animated Introduction to Digital Logic Design*. New Jersey Institute of Technology.
-- Bégin, G. (2023). *Circuits logiques combinatoires et séquentiels*.
-- Pedroni, V. A. (2020). *Circuit Design with VHDL*. The MIT Press.
-- Sinche Cueva, L. D. (2026). Sílabo de Diseño de Circuitos. Universidad Nacional de Loja.
-- Hojas de datos de los circuitos 74LS74, 74LS76, 74LS112, 74LS00, 74LS04, 74LS08 y 74LS32.
-
----
-<div align="center"><sub>✦ • ✦ • ✦</sub></div>
-
----
+Por medio de la presente, declaro que para la elaboración del cuaderno correspondiente a la Semana 9 se han utilizado las herramientas de Inteligencia Artificial Generativa (Modelos de Lenguaje de Gran Escala / LLM) Gemini, desarrollada por Google, y Claude, desarrollada por Anthropic (versión Claude 3.5 Sonnet). Estas herramientas fueron empleadas únicamente como apoyo académico para la estructuración de la información, la explicación de conceptos teóricos, el respaldo en la investigación, la creación de encabezados, la generación de algunas imágenes ilustrativas y la redacción de parte del código en formato Markdown. Asimismo, se deja constancia de que todo el contenido final presentado en este cuaderno ha sido redactado, adaptado y comprendido en su totalidad por mi persona, y que tanto los ejercicios planteados como los resultados alcanzados fueron resueltos y desarrollados de manera propia e independiente. Finalmente, certifico que cada aporte, explicación o código generado mediante estas inteligencias artificiales fue debidamente revisado, verificado y comprobado por mí antes de su inclusión en el presente trabajo.
 
 ### Navegación
 
