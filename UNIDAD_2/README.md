@@ -64,21 +64,17 @@
 <a href="./Practicas/APE05_v2_Codificacion_decodificacion.pdf">
   <img src="https://img.shields.io/badge/📂_VER_PRÁCTICA_APE_05_(PDF)-9C27B0?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="APE 05">
 </a>
-
-<br><br>
-
-<a href="../README.md">
-  <img src="https://img.shields.io/badge/⬅️_REGRESAR_A_LA_CARÁTULA_GENERAL-495057?style=for-the-badge" alt="Volver al inicio">
-</a>
-
-<a href="./Practicas/APE05_v2_Codificacion_decodificacion.pdf">
-  <img src="https://img.shields.io/badge/📂_VER_PRÁCTICA_APE_05_(PDF)-9C27B0?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="APE 05">
-</a>
+<br>
 <a href="./Practicas/APE06_Grupo7%20%281%29.pdf">
   <img src="https://img.shields.io/badge/📂_VER_PRÁCTICA_APE_06_(PDF)-7B1FA2?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="APE 06">
 </a>
+<br>
 <a href="./Practicas/APE_7_Diseno.pdf">
   <img src="https://img.shields.io/badge/📂_VER_PRÁCTICA_APE_07_(PDF)-6A1B9A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="APE 07">
 </a>
 
-</div>
+<br><br><br>
+
+<a href="../README.md">
+  <img src="https://img.shields.io/badge/⬅️_REGRESAR_AL_ÍNDICE_PRINCIPAL-0D6EFD?style=for-the-badge&logoColor=white" alt="Regresar al índice principal">
+</a>
