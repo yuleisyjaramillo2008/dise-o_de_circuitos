@@ -69,7 +69,7 @@
   <img src="https://img.shields.io/badge/📂_VER_PRÁCTICA_APE_06_(PDF)-7B1FA2?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="APE 06">
 </a>
 <br>
-<a href="./Practicas/APE_7_Diseno.pdf">
+<a href="./Practicas/APE_7_Diseño.pdf">
   <img src="https://img.shields.io/badge/📂_VER_PRÁCTICA_APE_07_(PDF)-6A1B9A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="APE 07">
 </a>
 
